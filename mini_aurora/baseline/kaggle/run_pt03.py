@@ -1,7 +1,7 @@
 """PT-03 on Kaggle (T4): serve one finished draft with chain and tree configs on the held-out chat requests.
 
 Kernel script; set by push_pt03.py:
-    PT03_DRAFT    a0 (BP-09 1.7B draft, attached bp09 kernel output) | a1 (PT-01 release) | 15k6ep (BP-04 15K/6ep, attached bp04 kernel output)
+    PT03_DRAFT    a0 (BP-09 1.7B draft, attached bp09 kernel output) | a1 (PT-01 release) | b1 (PT-02 release) | 15k6ep (BP-04 15K/6ep, attached bp04 kernel output)
     PT03_CONFIGS  comma-separated k:topk:beam, default 3:1:1,3:2:2,3:2:4,3:4:2,3:4:4
     PT03_N        held-out requests (100)
 Outputs: /kaggle/working/pt03/<k{k}_topk{t}_beam{b}>/serve_heldout.{txt,jsonl} and results.json.
@@ -19,6 +19,8 @@ WORK = Path("/kaggle/working")
 OUT = WORK / "pt03"
 REPO = Path("/tmp/repo")
 A1_RELEASE = "https://github.com/Gauravp2104/rl-spec-decoding/releases/download/pt01-a1-v1"
+B1_RELEASE = "https://github.com/Gauravp2104/rl-spec-decoding/releases/download/pt02-b1-v1"
+RELEASES = {"a1": (A1_RELEASE, 896), "b1": (B1_RELEASE, 13736)}
 TARGET_1P7B = {"MINI_AURORA_TARGET": "Qwen/Qwen3-1.7B",
                "MINI_AURORA_DRAFT_CONFIG": str(REPO / "examples" / "zaratan-qwen3-1.7b" / "draft_config.json")}
 
@@ -45,9 +47,10 @@ def run(cmd, check=True, tee: Path | None = None, **env) -> tuple[int, float, st
 def fetch_checkpoint(draft: str) -> Path:
     ckpt = REPO / "outputs" / "baseline" / "checkpoints"
     ckpt.mkdir(parents=True, exist_ok=True)
-    if draft == "a1":
-        for name in ("latest.txt", "draft_step000896.pt", "draft_step000896.json"):
-            run(["curl", "-sSL", "-o", str(ckpt / name), f"{A1_RELEASE}/{name}"])
+    if draft in RELEASES:
+        base, step = RELEASES[draft]
+        for name in ("latest.txt", f"draft_step{step:06d}.pt", f"draft_step{step:06d}.json"):
+            run(["curl", "-sSL", "-o", str(ckpt / name), f"{base}/{name}"])
         return ckpt
     pattern = {"a0": "bp09/checkpoints/latest.txt", "15k6ep": "bp04/latest.txt"}[draft]
     latest = next(Path("/kaggle/input").rglob(pattern), None)
@@ -85,7 +88,7 @@ def main() -> None:
     configs = [tuple(int(x) for x in c.split(":")) for c in os.environ.get("PT03_CONFIGS", "3:1:1,3:2:2,3:2:4,3:4:2,3:4:4").split(",")]
     env = {"MINI_AURORA_DEVICE": "cuda", "WANDB_MODE": "offline", "HF_HOME": "/tmp/hf", "TOKENIZERS_PARALLELISM": "false",
            "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"}
-    if draft in ("a0", "a1"):
+    if draft in ("a0", "a1", "b1"):
         env.update(TARGET_1P7B)
     ckpt = fetch_checkpoint(draft)
     step = int((ckpt / "latest.txt").read_text().strip())

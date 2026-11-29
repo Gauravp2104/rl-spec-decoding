@@ -1,6 +1,7 @@
 """Run PT-03 on Kaggle's T4: chain and tree serves of a finished draft on the held-out chat requests.
 
     python -m mini_aurora.baseline.kaggle.push_pt03 --user <u> a1                 # PT-01 A1 (release), 1.7B target
+    python -m mini_aurora.baseline.kaggle.push_pt03 --user <u> b1                 # PT-02 B1 (release), 1.7B target
     python -m mini_aurora.baseline.kaggle.push_pt03 --user <u> a0                 # BP-09 A0 (attached bp09-1p7b kernel), 1.7B target
     python -m mini_aurora.baseline.kaggle.push_pt03 --user <u> 15k6ep             # BP-04 15K/6ep (attached bp04-15k-6ep kernel), 0.6B target
     python -m mini_aurora.baseline.kaggle.push_pt03 --user <u> a1 -n 3            # smoke
@@ -19,7 +20,7 @@ from pathlib import Path
 from mini_aurora.baseline.kaggle.push import ROOT, kaggle, push_source, wait
 
 HERE = Path(__file__).resolve().parent
-SOURCES = {"a0": "rl-spec-decoding-bp09-1p7b", "15k6ep": "rl-spec-decoding-bp04-15k-6ep", "a1": None}
+SOURCES = {"a0": "rl-spec-decoding-bp09-1p7b", "15k6ep": "rl-spec-decoding-bp04-15k-6ep", "a1": None, "b1": None}
 CONFIGS = "3:1:1,3:2:2,3:2:4,3:4:2,3:4:4"
 
 
