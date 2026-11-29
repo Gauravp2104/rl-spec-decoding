@@ -68,27 +68,33 @@ Per-position acceptance α1 / α2 / α3 and T4 throughput (tok/s, fp32 target, s
 Serve time per setting: 22–37 min for the 1.7B drafts, 14–16 min for 0.6B; about 2.5 h per 1.7B draft and 1.3 h for
 0.6B on one Kaggle T4, no SU.
 
-## Depth (A0 and A1 only)
+## Depth (A0, A1 and B1)
 
 #34 found on the 0.6B 9K draft that depth helps (chain K = 5 0.647 vs K = 3 0.623; K = 6 top-k 3 beam 8 1.078). The same
-three settings on the 1.7B drafts, same 100 requests, all lossless; CI as above:
+three settings on the 1.7B drafts, same 100 requests, all 9 serves lossless; CI as above:
 
 | draft | chain K = 3 | chain K = 5 | K = 3 top-k 4 beam 4 | K = 5 top-k 4 beam 4 | K = 6 top-k 3 beam 8 |
 |---|---|---|---|---|---|
 | A0 | 0.319 | 0.320 (0.301–0.341) | 0.533 | 0.539 (0.511–0.570) | 0.532 (0.502–0.565) |
 | A1 | 0.473 | 0.484 (0.457–0.511) | 0.744 | 0.773 (0.732–0.812) | 0.778 (0.734–0.819) |
-| tok/s A0 / A1 | 12.0 / 14.2 | 7.8 / 8.4 | 7.3 / 8.9 | 4.0 / 4.4 | 2.0 / 2.2 |
+| B1 | 0.970 | 1.055 (0.995–1.117) | 1.431 | 1.606 (1.523–1.690) | **1.702** (1.610–1.797) |
+| tok/s A0 / A1 / B1 | 12.0 / 14.2 / 17.6 | 7.8 / 8.4 / 11.9 | 7.3 / 8.9 / 11.4 | 4.0 / 4.4 / 6.6 | 2.0 / 2.2 / 3.5 |
 
-- **Depth does not help the 1.7B drafts.** Chain K = 5 adds +0.001 (A0) and +0.011 (A1) over K = 3; the deeper
-  trees add at most +0.03 over K = 3 top-k 4 and the CIs overlap. Positions 4–6 accept almost nothing
+- **Depth does not help the 900-conversation drafts.** Chain K = 5 adds +0.001 (A0) and +0.011 (A1) over K = 3; the
+  deeper trees add at most +0.03 over K = 3 top-k 4 and the CIs overlap. Positions 4–6 accept almost nothing
   (α4 0.007 / 0.024, α5 0.001 / 0.006 for A0 / A1), so the extra guesses are wasted.
-- **Throughput halves again**: K = 5 trees run at 4 tok/s and K = 6 at 2 tok/s on the T4, a third of K = 3 top-k 4.
-- The 0.6B 9K draft gained from depth because its α3 was already 0.08–0.11; the 1.7B drafts are at 0.03–0.07, so the
-  chain dies before depth 4. **K = 3 top-k 4 is the setting to carry forward for 1.7B** (and for B1 unless its α3 is
-  much higher).
+- **Depth does help B1.** Chain K = 5 adds +0.085 over K = 3, K = 5 top-k 4 adds +0.175 over K = 3 top-k 4, and K = 6
+  top-k 3 beam 8 reaches 1.702 (+0.271), each separated from the K = 3 setting by its CI. B1's α3 is 0.146 against
+  0.036 for A1, and α4 / α5 / α6 are 0.156 / 0.079 / 0.034 in the K = 6 tree, so the chain survives past depth 3.
+  1.702 is the same value PT-02 recorded on an H100, so the Kaggle T4 harness and Zaratan agree on the tree path too.
+- **Throughput halves again**: K = 5 trees run at 4–7 tok/s and K = 6 at 2–3.5 tok/s on the T4, about a third of
+  K = 3 top-k 4.
+- The rule is the draft's α3: the 0.6B 9K draft (0.08–0.11) and B1 (0.146) gain from depth, A0 and A1 (0.03–0.07)
+  do not. **K = 3 top-k 4 is the setting for the 900-conversation drafts; for B1, K = 6 top-k 3 beam 8 is the best
+  τ̄ and the Phase 2 baseline, at a third of the K = 3 throughput.**
 
-Files: `a0/` and `a1/` `results_depth.json` and `k5_*`, `k6_*` folders. Reproduce:
-`push_pt03 --user <u> {a0,a1} --tag=-depth --configs 5:1:1,5:4:4,6:3:8`.
+Files: `a0/`, `a1/` and `b1/` `results_depth.json` and `k5_*`, `k6_*` folders. Reproduce:
+`push_pt03 --user <u> {a0,a1,b1} --tag=-depth --configs 5:1:1,5:4:4,6:3:8`.
 
 ## Caveats
 
