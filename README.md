@@ -17,7 +17,7 @@ We first reproduce Aurora at laptop scale, then replace the distillation loss wi
 | Phase | Scope | Status |
 |---|---|---|
 | 1. Base paper reproduction | Scaled-down Aurora with the original forward-KL loss: HF draft/verify loop, online training, day-0 and domain-shift experiments. Tracking issue [#2](https://github.com/Gauravp2104/rl-spec-decoding/issues/2), plan in [docs/base_paper/PLAN.md](docs/base_paper/PLAN.md), conventions in [docs/base_paper/CONVENTIONS.md](docs/base_paper/CONVENTIONS.md). | In progress, [project board](https://github.com/users/Gauravp2104/projects/2) |
-| 2. GRPO extension | Stochastic draft-tree sampling with behavior log-probs, reward and group-normalized advantages, off-policy GRPO loss with the KL term kept as an anchor, staleness filtering. Compared against the Phase 1 baseline on the same streams. | Planned |
+| 2. GRPO extension | Stochastic draft-tree sampling with behavior log-probs, reward and group-normalized advantages, off-policy GRPO loss with the KL term kept as an anchor, staleness filtering. Compared against the Phase 1 baseline on the same streams. Starts from the PT-02 B1 draft; plan and arms in [docs/grpo/PLAN.md](docs/grpo/PLAN.md), code in `mini_aurora/grpo/`. | Implemented, runs pending |
 
 ## Citation
 
