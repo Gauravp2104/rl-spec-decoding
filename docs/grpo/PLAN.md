@@ -1,9 +1,23 @@
-# Phase 2 — Off-policy GRPO from B1
+# Off-policy GRPO from B1
 
 Code: [`mini_aurora/grpo/`](../../mini_aurora/grpo/). Jobs: `mini_aurora/zaratan/grpo_*`. Proposal:
 [§2–§5](../MSAI635_project_proposal_Group2.pdf). Starting draft: **B1** (PT-02, release
 [`pt02-b1-v1`](https://github.com/Gauravp2104/rl-spec-decoding/releases/tag/pt02-b1-v1)), a Qwen3-1.7B EAGLE-3
 draft trained on 27,475 self-distilled conversations.
+
+## Phases
+
+| # | phase | description | status |
+|---|---|---|---|
+| 1 | **Train a strong baseline draft** | Pre-train the Qwen3-1.7B EAGLE-3 draft B1 on 27K self-distilled conversations, then fix its 6/3/8-tree τ̄ (1.702) as the bar to beat. | done (PT-02) |
+| 2 | **Setup, smoke test and tuning** | Fetch B1, pass `test_grpo.py`, run a Zaratan smoke job, then tune lr and β on the `grpo` arm. | next |
+| 3 | **Online GRPO runs** | Serve and train together: sampled tree paths give accepted-length rewards. Run the main arms, the ablations and the domain-shift stream. | pending |
+| 4 | **Evaluation** | Score every draft on the 100 held-out chats (6/3/8 tree, chain K = 3, code/math) with bootstrap CIs and lossless checks. | pending |
+
+Serving and training are one online loop (§2), not separate collect-then-train steps: each served request's sampled
+paths and their accepted lengths are the GRPO rollouts and rewards, and the trainer hot-swaps updated weights back
+into the server. Phase 3 is a set of arms (§3), not one final run, because the result is only meaningful against
+`b1`, `static` and `kl`.
 
 ## 1. Baseline to beat
 
@@ -88,5 +102,5 @@ every 8 requests, so about 1.5–2 h per arm. Evaluation takes about 1 h per dra
 - **The behavior temperature T = 1 trades exploration for path acceptance.** The served τ̄ is protected by the union tree,
   but a low T gives near-duplicate paths and flat groups (see `informative` in the log).
 - **Single seed.** The CIs are over requests, not over training seeds.
-- **This is not the proposal's SGLang / FSDP2 stack.** It is the same mini-Aurora HF loop as Phase 1, bs = 1 and greedy
+- **This is not the proposal's SGLang / FSDP2 stack.** It is the same mini-Aurora HF loop (BP-06) the draft was built on, bs = 1 and greedy
   verification, so every result is lossless by construction.
