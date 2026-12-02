@@ -1,0 +1,73 @@
+{
+  "requests": 1000,
+  "train_steps": 125,
+  "publishes": 125,
+  "tau": 2.3303,
+  "tau_first_50": 2.2264,
+  "tau_last_50": 2.3868,
+  "final_served_version": 13860,
+  "final_trainer_version": 13861,
+  "samples_left_in_pool": 0,
+  "pool_put_wait_s": 0.0,
+  "peak_mem_gb": 11.55,
+  "wall_s": 3015.8,
+  "skipped_steps": 0,
+  "dropped_stale": 0,
+  "staleness_mean": 0.0,
+  "path_accepted": 1.1124,
+  "domains": {
+    "math": {
+      "requests": 353,
+      "tau": 2.591,
+      "alpha": [
+        0.802,
+        0.648,
+        0.494,
+        0.346,
+        0.198,
+        0.104
+      ],
+      "tokens_per_s": 57.9
+    },
+    "all": {
+      "requests": 1000,
+      "tau": 2.33,
+      "alpha": [
+        0.782,
+        0.6,
+        0.427,
+        0.28,
+        0.16,
+        0.082
+      ],
+      "tokens_per_s": 42.2
+    },
+    "chat": {
+      "requests": 316,
+      "tau": 1.848,
+      "alpha": [
+        0.731,
+        0.504,
+        0.312,
+        0.175,
+        0.089,
+        0.037
+      ],
+      "tokens_per_s": 24.7
+    },
+    "code": {
+      "requests": 331,
+      "tau": 2.619,
+      "alpha": [
+        0.82,
+        0.663,
+        0.49,
+        0.334,
+        0.202,
+        0.11
+      ],
+      "tokens_per_s": 67.6
+    }
+  },
+  "checkpoint": "/home/simrank/scratch.msai635/rl-spec-decoding/grpo/grpo_mixed_lr3e-6/checkpoints/draft_step013861.pt"
+}

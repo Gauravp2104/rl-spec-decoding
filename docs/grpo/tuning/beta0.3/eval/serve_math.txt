@@ -1,0 +1,126 @@
+draft /home/simrank/scratch.msai635/rl-spec-decoding/grpo/grpo_mixed_beta0.3/checkpoints/draft_step013861.pt (version 13861)
+  math-00639   128 tok  τ̄ 1.89   136.4 tok/s  match=True
+  math-00120   128 tok  τ̄ 1.31   133.0 tok/s  match=True
+  math-00013   128 tok  τ̄ 1.89   165.1 tok/s  match=True
+  math-00525   128 tok  τ̄ 1.26   129.8 tok/s  match=True
+  math-00751   128 tok  τ̄ 1.19   125.7 tok/s  match=True
+  math-00571   128 tok  τ̄ 1.70   156.8 tok/s  match=True
+  math-00762   128 tok  τ̄ 1.70   157.2 tok/s  match=True
+  math-00325   128 tok  τ̄ 1.93   171.3 tok/s  match=True
+  math-00114   128 tok  τ̄ 1.48   143.8 tok/s  match=True
+  math-00697   128 tok  τ̄ 1.27   132.3 tok/s  match=True
+  math-00100   128 tok  τ̄ 1.67   154.6 tok/s  match=True
+  math-00452    70 tok  τ̄ 1.41   140.0 tok/s  match=True
+  math-00376   128 tok  τ̄ 1.67   154.9 tok/s  match=True
+  math-00711   128 tok  τ̄ 1.56   147.3 tok/s  match=True
+  math-00750   128 tok  τ̄ 1.32   134.1 tok/s  match=True
+  math-00701   128 tok  τ̄ 1.76   162.1 tok/s  match=True
+  math-00935   128 tok  τ̄ 1.76   162.7 tok/s  match=True
+  math-00627   128 tok  τ̄ 1.49   147.0 tok/s  match=True
+  math-00834   128 tok  τ̄ 1.42   138.7 tok/s  match=True
+  math-00422   128 tok  τ̄ 1.49   145.5 tok/s  match=True
+  math-00407   128 tok  τ̄ 1.19   128.1 tok/s  match=True
+  math-00740   128 tok  τ̄ 2.07   175.5 tok/s  match=True
+  math-00317   128 tok  τ̄ 1.49   145.7 tok/s  match=True
+  math-00959   128 tok  τ̄ 1.17   126.5 tok/s  match=True
+  math-00144   128 tok  τ̄ 1.58   149.7 tok/s  match=True
+  math-00040   128 tok  τ̄ 1.35   139.4 tok/s  match=True
+  math-00237   128 tok  τ̄ 1.76   162.9 tok/s  match=True
+  math-00315   118 tok  τ̄ 1.44   144.4 tok/s  match=True
+  math-00758   128 tok  τ̄ 1.53   147.0 tok/s  match=True
+  math-00619   128 tok  τ̄ 1.51   147.2 tok/s  match=True
+  math-00512   128 tok  τ̄ 1.44   144.1 tok/s  match=True
+  math-00311   128 tok  τ̄ 1.39   139.6 tok/s  match=True
+  math-00086   128 tok  τ̄ 1.35   134.4 tok/s  match=True
+  math-00937   128 tok  τ̄ 1.44   144.1 tok/s  match=True
+  math-00741   128 tok  τ̄ 1.44   142.3 tok/s  match=True
+  math-00432   128 tok  τ̄ 1.51   147.1 tok/s  match=True
+  math-00363   128 tok  τ̄ 1.27   133.2 tok/s  match=True
+  math-00319   128 tok  τ̄ 1.51   147.1 tok/s  match=True
+  math-00228   128 tok  τ̄ 1.37   134.6 tok/s  match=True
+  math-00809   128 tok  τ̄ 1.74   158.2 tok/s  match=True
+  math-00786   128 tok  τ̄ 1.41   137.9 tok/s  match=True
+  math-00781   128 tok  τ̄ 1.19   127.2 tok/s  match=True
+  math-00648   128 tok  τ̄ 1.39   138.0 tok/s  match=True
+  math-00643   128 tok  τ̄ 1.50   142.9 tok/s  match=True
+  math-00505   128 tok  τ̄ 1.35   136.9 tok/s  match=True
+  math-00071   128 tok  τ̄ 1.54   149.2 tok/s  match=True
+  math-00547   128 tok  τ̄ 1.55   146.1 tok/s  match=True
+  math-00456   128 tok  τ̄ 1.48   143.5 tok/s  match=True
+  math-00382   128 tok  τ̄ 1.69   155.7 tok/s  match=True
+  math-00695   128 tok  τ̄ 1.60   149.6 tok/s  match=True
+  math-00393   128 tok  τ̄ 1.78   162.4 tok/s  match=True
+  math-00337   128 tok  τ̄ 1.72   159.4 tok/s  match=True
+  math-00602   128 tok  τ̄ 1.44   144.4 tok/s  match=True
+  math-00418   100 tok  τ̄ 1.50   146.7 tok/s  match=True
+  math-00526   128 tok  τ̄ 1.67   154.2 tok/s  match=True
+  math-00574   128 tok  τ̄ 1.50   143.8 tok/s  match=True
+  math-00106   128 tok  τ̄ 1.43   140.6 tok/s  match=True
+  math-00789   128 tok  τ̄ 1.71   155.2 tok/s  match=True
+  math-00411   128 tok  τ̄ 1.54   150.0 tok/s  match=True
+  math-00201   128 tok  τ̄ 1.43   141.5 tok/s  match=True
+  math-00640   128 tok  τ̄ 1.76   161.3 tok/s  match=True
+  math-00872   128 tok  τ̄ 1.71   157.3 tok/s  match=True
+  math-00046   128 tok  τ̄ 1.23   131.0 tok/s  match=True
+  math-00211   128 tok  τ̄ 1.55   146.6 tok/s  match=True
+  math-00272   128 tok  τ̄ 1.19   129.0 tok/s  match=True
+  math-00338   128 tok  τ̄ 1.21   129.5 tok/s  match=True
+  math-00984   128 tok  τ̄ 1.61   153.2 tok/s  match=True
+  math-00861   128 tok  τ̄ 1.45   140.0 tok/s  match=True
+  math-00932   128 tok  τ̄ 1.24   130.0 tok/s  match=True
+  math-00019   128 tok  τ̄ 1.91   172.1 tok/s  match=True
+  math-00360   128 tok  τ̄ 1.65   151.8 tok/s  match=True
+  math-00661   128 tok  τ̄ 1.65   152.6 tok/s  match=True
+  math-00390   128 tok  τ̄ 1.95   171.7 tok/s  match=True
+  math-00259   125 tok  τ̄ 1.31   134.6 tok/s  match=True
+  math-00111   110 tok  τ̄ 1.43   140.9 tok/s  match=True
+  math-00788   128 tok  τ̄ 1.61   154.0 tok/s  match=True
+  math-00252   120 tok  τ̄ 1.77   164.0 tok/s  match=True
+  math-00660   128 tok  τ̄ 1.33   136.4 tok/s  match=True
+  math-00827   128 tok  τ̄ 1.54   150.2 tok/s  match=True
+  math-00248   128 tok  τ̄ 1.78   164.0 tok/s  match=True
+  math-00913   128 tok  τ̄ 1.95   171.6 tok/s  match=True
+  math-00930   128 tok  τ̄ 1.37   140.0 tok/s  match=True
+  math-00285   128 tok  τ̄ 2.12   183.4 tok/s  match=True
+  math-00258   128 tok  τ̄ 1.19   125.7 tok/s  match=True
+  math-00063   128 tok  τ̄ 1.43   141.5 tok/s  match=True
+  math-00037   128 tok  τ̄ 1.45   141.6 tok/s  match=True
+  math-00070   128 tok  τ̄ 1.78   164.5 tok/s  match=True
+  math-00348   128 tok  τ̄ 1.70   160.2 tok/s  match=True
+  math-00250   128 tok  τ̄ 1.69   157.2 tok/s  match=True
+  math-00065   128 tok  τ̄ 1.44   144.2 tok/s  match=True
+  math-00475   128 tok  τ̄ 1.56   149.9 tok/s  match=True
+  math-00375   128 tok  τ̄ 1.56   150.4 tok/s  match=True
+  math-00169   128 tok  τ̄ 1.40   141.8 tok/s  match=True
+  math-00396   128 tok  τ̄ 1.67   157.7 tok/s  match=True
+  math-00565   128 tok  τ̄ 1.70   160.2 tok/s  match=True
+  math-00885   128 tok  τ̄ 1.70   160.3 tok/s  match=True
+  math-00016   128 tok  τ̄ 1.32   130.2 tok/s  match=True
+  math-00316   128 tok  τ̄ 1.40   141.9 tok/s  match=True
+  math-00580   128 tok  τ̄ 1.76   161.3 tok/s  match=True
+  math-00871   128 tok  τ̄ 1.65   154.0 tok/s  match=True
+{
+  "math": {
+    "requests": 100,
+    "tau": 1.523,
+    "alpha": [
+      0.708,
+      0.49,
+      0.325
+    ],
+    "tokens_per_s": 146.6,
+    "matches": "100/100"
+  },
+  "all": {
+    "requests": 100,
+    "tau": 1.523,
+    "alpha": [
+      0.708,
+      0.49,
+      0.325
+    ],
+    "tokens_per_s": 146.6,
+    "matches": "100/100"
+  }
+}
+log → /home/simrank/scratch.msai635/rl-spec-decoding/grpo/eval/grpo_mixed_beta0.3/serve_math.jsonl
