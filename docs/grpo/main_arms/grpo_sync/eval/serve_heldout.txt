@@ -1,0 +1,127 @@
+draft /home/skomma18/scratch.msai635/rl-spec-decoding/grpo/grpo_sync_mixed/checkpoints/draft_step013861.pt (version 13861)
+100 held-out chat requests
+  chat-00974   128 tok  τ̄ 1.21    41.2 tok/s  match=True
+  chat-00911   128 tok  τ̄ 1.06   123.4 tok/s  match=True
+  chat-00910   128 tok  τ̄ 1.12   110.0 tok/s  match=True
+  chat-00916   128 tok  τ̄ 0.78   106.0 tok/s  match=True
+  chat-00976    60 tok  τ̄ 0.85   100.0 tok/s  match=True
+  chat-00961   128 tok  τ̄ 0.84   102.0 tok/s  match=True
+  chat-00927   128 tok  τ̄ 1.03   120.2 tok/s  match=True
+  chat-00962    85 tok  τ̄ 1.18   122.2 tok/s  match=True
+  chat-00972   128 tok  τ̄ 0.79   107.5 tok/s  match=True
+  chat-00900   128 tok  τ̄ 0.84    79.4 tok/s  match=True
+  chat-00990   128 tok  τ̄ 0.94    95.8 tok/s  match=True
+  chat-00922    78 tok  τ̄ 1.69   130.1 tok/s  match=True
+  chat-00992   128 tok  τ̄ 0.82   107.9 tok/s  match=True
+  chat-00959   128 tok  τ̄ 1.59   124.3 tok/s  match=True
+  chat-00914   128 tok  τ̄ 0.57    80.5 tok/s  match=True
+  chat-00931    12 tok  τ̄ 2.25   147.0 tok/s  match=True
+  chat-00906   128 tok  τ̄ 1.13    83.3 tok/s  match=True
+  chat-00941   128 tok  τ̄ 1.33   101.1 tok/s  match=True
+  chat-00918   128 tok  τ̄ 1.03   101.6 tok/s  match=True
+  chat-00942   128 tok  τ̄ 0.87    85.5 tok/s  match=True
+  chat-00967   128 tok  τ̄ 0.73   104.7 tok/s  match=True
+  chat-00963   128 tok  τ̄ 1.19   116.3 tok/s  match=True
+  chat-00930    14 tok  τ̄ 0.75    89.0 tok/s  match=True
+  chat-00957   128 tok  τ̄ 0.60    87.1 tok/s  match=True
+  chat-00993   128 tok  τ̄ 1.26   101.6 tok/s  match=True
+  chat-00907   128 tok  τ̄ 1.10   125.6 tok/s  match=True
+  chat-00923   128 tok  τ̄ 0.91    87.7 tok/s  match=True
+  chat-00945    65 tok  τ̄ 1.28    91.1 tok/s  match=True
+  chat-00988   128 tok  τ̄ 0.88    96.7 tok/s  match=True
+  chat-00915   128 tok  τ̄ 1.20    98.5 tok/s  match=True
+  chat-00966   123 tok  τ̄ 0.81   103.7 tok/s  match=True
+  chat-00973   128 tok  τ̄ 0.73   101.4 tok/s  match=True
+  chat-00997   128 tok  τ̄ 1.24   113.6 tok/s  match=True
+  chat-00955   128 tok  τ̄ 0.84   109.1 tok/s  match=True
+  chat-00925   128 tok  τ̄ 1.00    83.4 tok/s  match=True
+  chat-00998   128 tok  τ̄ 0.64    99.0 tok/s  match=True
+  chat-00937   128 tok  τ̄ 0.25    70.2 tok/s  match=True
+  chat-00986   128 tok  τ̄ 0.94   110.0 tok/s  match=True
+  chat-00987   128 tok  τ̄ 1.35   141.7 tok/s  match=True
+  chat-00979    19 tok  τ̄ 1.10   100.4 tok/s  match=True
+  chat-00932   128 tok  τ̄ 0.84    89.2 tok/s  match=True
+  chat-00996   128 tok  τ̄ 0.83   109.8 tok/s  match=True
+  chat-00926    98 tok  τ̄ 0.83   103.1 tok/s  match=True
+  chat-00949   128 tok  τ̄ 1.06   113.8 tok/s  match=True
+  chat-00968   128 tok  τ̄ 1.02   116.5 tok/s  match=True
+  chat-00943   128 tok  τ̄ 1.40   145.4 tok/s  match=True
+  chat-00971   128 tok  τ̄ 1.29   131.7 tok/s  match=True
+  chat-00985   128 tok  τ̄ 1.33   127.4 tok/s  match=True
+  chat-00948   128 tok  τ̄ 0.72    71.7 tok/s  match=True
+  chat-00989   128 tok  τ̄ 1.19    95.3 tok/s  match=True
+  chat-00965    12 tok  τ̄ 2.25   148.3 tok/s  match=True
+  chat-00929   128 tok  τ̄ 1.00   118.4 tok/s  match=True
+  chat-00924   128 tok  τ̄ 1.05   105.9 tok/s  match=True
+  chat-00975   128 tok  τ̄ 0.97    82.4 tok/s  match=True
+  chat-00939   128 tok  τ̄ 0.95   117.0 tok/s  match=True
+  chat-00935   128 tok  τ̄ 1.10   101.9 tok/s  match=True
+  chat-00934    81 tok  τ̄ 1.02   104.2 tok/s  match=True
+  chat-00970   128 tok  τ̄ 1.19   132.5 tok/s  match=True
+  chat-00952   128 tok  τ̄ 1.03    97.0 tok/s  match=True
+  chat-00920   128 tok  τ̄ 1.06    91.7 tok/s  match=True
+  chat-00917   128 tok  τ̄ 0.92    91.4 tok/s  match=True
+  chat-00950   128 tok  τ̄ 0.84   109.4 tok/s  match=True
+  chat-00960   128 tok  τ̄ 1.39   142.6 tok/s  match=True
+  chat-00938   128 tok  τ̄ 1.11   126.4 tok/s  match=True
+  chat-00936   100 tok  τ̄ 1.06   100.8 tok/s  match=True
+  chat-00947   128 tok  τ̄ 1.29   114.5 tok/s  match=True
+  chat-00919   128 tok  τ̄ 0.86   110.1 tok/s  match=True
+  chat-00984   128 tok  τ̄ 0.81    82.0 tok/s  match=True
+  chat-00933   128 tok  τ̄ 1.25   122.0 tok/s  match=True
+  chat-00946   128 tok  τ̄ 0.94   116.4 tok/s  match=True
+  chat-00902   128 tok  τ̄ 0.80    78.7 tok/s  match=True
+  chat-00982    12 tok  τ̄ 2.25   148.3 tok/s  match=True
+  chat-00909   128 tok  τ̄ 0.98   101.1 tok/s  match=True
+  chat-00954   128 tok  τ̄ 0.98   117.8 tok/s  match=True
+  chat-00958   128 tok  τ̄ 0.95   110.4 tok/s  match=True
+  chat-00928   128 tok  τ̄ 1.27   105.7 tok/s  match=True
+  chat-00951   128 tok  τ̄ 0.67    83.3 tok/s  match=True
+  chat-00969    14 tok  τ̄ 3.00   173.8 tok/s  match=True
+  chat-00994   128 tok  τ̄ 1.33   139.9 tok/s  match=True
+  chat-00912   128 tok  τ̄ 0.86    80.0 tok/s  match=True
+  chat-00953   128 tok  τ̄ 1.24   131.1 tok/s  match=True
+  chat-00944   128 tok  τ̄ 1.25   105.0 tok/s  match=True
+  chat-00940   128 tok  τ̄ 2.10   181.9 tok/s  match=True
+  chat-00978   128 tok  τ̄ 1.05   123.6 tok/s  match=True
+  chat-00956   128 tok  τ̄ 0.97    97.5 tok/s  match=True
+  chat-00921   128 tok  τ̄ 0.83    92.1 tok/s  match=True
+  chat-00901   128 tok  τ̄ 1.13   119.3 tok/s  match=True
+  chat-00905   128 tok  τ̄ 0.83   109.2 tok/s  match=True
+  chat-00981   128 tok  τ̄ 1.03   118.2 tok/s  match=True
+  chat-00913   128 tok  τ̄ 1.25   131.8 tok/s  match=True
+  chat-00980   128 tok  τ̄ 0.90    95.3 tok/s  match=True
+  chat-00983   128 tok  τ̄ 0.84    80.7 tok/s  match=True
+  chat-00904   128 tok  τ̄ 0.66    88.6 tok/s  match=True
+  chat-00903   128 tok  τ̄ 0.82    94.2 tok/s  match=True
+  chat-00995   128 tok  τ̄ 0.87   111.4 tok/s  match=True
+  chat-00964   128 tok  τ̄ 0.94   116.6 tok/s  match=True
+  chat-00991   128 tok  τ̄ 0.90   115.1 tok/s  match=True
+  chat-00977   128 tok  τ̄ 0.65    96.1 tok/s  match=True
+  chat-00908    23 tok  τ̄ 2.43   178.7 tok/s  match=True
+  chat-00999   128 tok  τ̄ 0.81   110.2 tok/s  match=True
+{
+  "chat": {
+    "requests": 100,
+    "tau": 0.98,
+    "alpha": [
+      0.546,
+      0.283,
+      0.151
+    ],
+    "tokens_per_s": 102.3,
+    "matches": "100/100"
+  },
+  "all": {
+    "requests": 100,
+    "tau": 0.98,
+    "alpha": [
+      0.546,
+      0.283,
+      0.151
+    ],
+    "tokens_per_s": 102.3,
+    "matches": "100/100"
+  }
+}
+log → /home/skomma18/scratch.msai635/rl-spec-decoding/grpo/eval/grpo_sync_mixed/serve_heldout.jsonl
