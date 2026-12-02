@@ -66,7 +66,8 @@ Streams: `mixed` (default, first 1,000 requests) for the main table, then `domai
 
 ## 4. Metrics
 
-- **Held-out τ̄ at 6/3/8** (headline): compare against `b1`, with a 2,000-sample bootstrap CI over requests (PT-01 / PT-03 method).
+- **Held-out τ̄ at 6/3/8** (headline): compare against `b1`, with a 2,000-sample bootstrap CI over requests (PT-01 / PT-03 method;
+  `mini_aurora.eval.bootstrap`, reported by `grpo.table` as `tree_ci`).
 - Live τ̄ over the stream (first / last 50, per window), the sampled paths' mean accepted length (`path_accepted`, what the policy itself
   achieves), α_i, tok/s, and losslessness (`--check` on every eval serve).
 - Training diagnostics in `train_log.csv`: reward, informative-group fraction, IS weight / truncation / clip fractions,
