@@ -1,0 +1,73 @@
+{
+  "requests": 1000,
+  "train_steps": 0,
+  "publishes": 0,
+  "tau": 2.2593,
+  "tau_first_50": 2.2248,
+  "tau_last_50": 2.2727,
+  "final_served_version": 13736,
+  "final_trainer_version": 13736,
+  "samples_left_in_pool": 0,
+  "pool_put_wait_s": 0.0,
+  "peak_mem_gb": 10.48,
+  "wall_s": 3004.3,
+  "skipped_steps": 125,
+  "dropped_stale": 0,
+  "staleness_mean": 0.0,
+  "path_accepted": 1.0091,
+  "domains": {
+    "math": {
+      "requests": 353,
+      "tau": 2.477,
+      "alpha": [
+        0.8,
+        0.637,
+        0.473,
+        0.321,
+        0.168,
+        0.079
+      ],
+      "tokens_per_s": 55.7
+    },
+    "all": {
+      "requests": 1000,
+      "tau": 2.259,
+      "alpha": [
+        0.779,
+        0.592,
+        0.415,
+        0.264,
+        0.141,
+        0.068
+      ],
+      "tokens_per_s": 41.4
+    },
+    "chat": {
+      "requests": 316,
+      "tau": 1.82,
+      "alpha": [
+        0.728,
+        0.5,
+        0.308,
+        0.167,
+        0.083,
+        0.034
+      ],
+      "tokens_per_s": 24.5
+    },
+    "code": {
+      "requests": 331,
+      "tau": 2.535,
+      "alpha": [
+        0.817,
+        0.652,
+        0.477,
+        0.314,
+        0.181,
+        0.094
+      ],
+      "tokens_per_s": 65.7
+    }
+  },
+  "checkpoint": "/home/skomma18/scratch.msai635/rl-spec-decoding/grpo/static_mixed/checkpoints/draft_step013736.pt"
+}
