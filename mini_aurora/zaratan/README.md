@@ -130,3 +130,17 @@ pt02_release.sh stage / publish   (login node, by hand, after pt02_eval b1)  ─
 - **Cost (estimate, to be replaced by the smoke and first-shard timings):** regen ~5–10 A100-h across the 8
   tasks, dump ~3 h, train ~6–8 h, eval ~1.5 h per draft. That is ~17–24 A100-h ≈ 800–1,150 SU at 48 SU/h.
   Walltimes are caps, and only elapsed time is charged.
+
+## Phase 2: GRPO from B1
+
+Plan, arms and metrics: [`docs/grpo/PLAN.md`](../../docs/grpo/PLAN.md). `grpo_common.sh` sources `pt02_common.sh`
+(same venv, HF cache, `LOCAL` mode and 1.7B settings) and adds the GRPO paths and the arm table.
+
+| script | does | writes |
+|---|---|---|
+| `grpo_prepare.sh` (login, once) | B1 from release `pt02-b1-v1` into `$B1_DIR`, unless PT-02's own `$PT02/b1/checkpoints` is there; checks the streams, the held-out pool and the Qwen3-1.7B cache | `$GRPO/b1/` |
+| `grpo_train.sbatch` | one arm (`ARM=`): `python -m mini_aurora.grpo.loop` from B1 over `data/streams/$STREAM.jsonl`, held-out chat removed | `$GRPO/<arm>_<stream>/` |
+| `grpo_eval.sbatch` | serve-only on B1's harness: 6/3/8 tree, chain K = 3 and code / math, all `--check` | `$GRPO/eval/<name>/summary.json` |
+| `submit_grpo.sh` | train ──afterok──> eval for every arm in `ARMS` (default `b1 static kl grpo grpo_sync`); `SMOKE=1`, `DRY=1`, `GPU=`, `STREAM=`, `N=`, `EXTRA=`, `TAG=` | – |
+
+`python -m mini_aurora.grpo.table $GRPO` collects every run and eval into one table.

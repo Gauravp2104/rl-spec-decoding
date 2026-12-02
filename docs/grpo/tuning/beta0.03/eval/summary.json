@@ -1,0 +1,53 @@
+{
+  "code": {
+    "k": 3,
+    "requests": 100,
+    "tau": 1.471,
+    "alpha": [
+      0.702,
+      0.466,
+      0.303
+    ],
+    "tokens_per_s": 145.2,
+    "matches": "100/100"
+  },
+  "heldout": {
+    "k": 3,
+    "requests": 100,
+    "tau": 0.963,
+    "alpha": [
+      0.539,
+      0.275,
+      0.148
+    ],
+    "tokens_per_s": 100.9,
+    "matches": "100/100"
+  },
+  "heldout_k6_topk3_beam8": {
+    "k": 6,
+    "requests": 100,
+    "tau": 1.699,
+    "alpha": [
+      0.686,
+      0.453,
+      0.289,
+      0.152,
+      0.083,
+      0.036
+    ],
+    "tokens_per_s": 42.7,
+    "matches": "100/100"
+  },
+  "math": {
+    "k": 3,
+    "requests": 100,
+    "tau": 1.451,
+    "alpha": [
+      0.686,
+      0.464,
+      0.302
+    ],
+    "tokens_per_s": 141.1,
+    "matches": "100/100"
+  }
+}
