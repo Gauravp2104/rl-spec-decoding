@@ -81,8 +81,7 @@ Segment lengths are a constant in `mini_aurora/data/__init__.py`.
 
 Built from the assistant tokens of the **mixed** stream with Aurora's `generate_vocab_mapping` (top-24K by
 frequency) and saved as `{"d2t", "t2d", "meta"}`, the format `mini_aurora.models.vocab` loads. Tokens outside
-the draft vocab can never be drafted, so per-domain coverage is the number that matters
-(`docs/concepts/vocabulary.md`). `--compare` also builds a chat-only mapping for comparison:
+the draft vocab can never be drafted, so per-domain coverage is the number that matters. `--compare` also builds a chat-only mapping for comparison:
 
 | mapping built from | chat | code | math |
 |---|---|---|---|
