@@ -1,0 +1,158 @@
+{
+  "draft": "b1",
+  "step": 13736,
+  "target": "Qwen/Qwen3-1.7B",
+  "n": 100,
+  "configs": [
+    {
+      "label": "k3_topk1_beam1",
+      "k": 3,
+      "tree_topk": 1,
+      "tree_beam": 1,
+      "serve_s": 1316.8,
+      "exit": 0,
+      "chat": {
+        "requests": 100,
+        "tau": 0.97,
+        "alpha": [
+          0.543,
+          0.281,
+          0.146
+        ],
+        "tokens_per_s": 17.6,
+        "matches": "100/100"
+      },
+      "all": {
+        "requests": 100,
+        "tau": 0.97,
+        "alpha": [
+          0.543,
+          0.281,
+          0.146
+        ],
+        "tokens_per_s": 17.6,
+        "matches": "100/100"
+      }
+    },
+    {
+      "label": "k3_topk2_beam2",
+      "k": 3,
+      "tree_topk": 2,
+      "tree_beam": 2,
+      "serve_s": 1386.4,
+      "exit": 0,
+      "chat": {
+        "requests": 100,
+        "tau": 1.216,
+        "alpha": [
+          0.644,
+          0.368,
+          0.204
+        ],
+        "tokens_per_s": 14.3,
+        "matches": "100/100"
+      },
+      "all": {
+        "requests": 100,
+        "tau": 1.216,
+        "alpha": [
+          0.644,
+          0.368,
+          0.204
+        ],
+        "tokens_per_s": 14.3,
+        "matches": "100/100"
+      }
+    },
+    {
+      "label": "k3_topk2_beam4",
+      "k": 3,
+      "tree_topk": 2,
+      "tree_beam": 4,
+      "serve_s": 1581.8,
+      "exit": 0,
+      "chat": {
+        "requests": 100,
+        "tau": 1.28,
+        "alpha": [
+          0.644,
+          0.401,
+          0.235
+        ],
+        "tokens_per_s": 11.6,
+        "matches": "100/100"
+      },
+      "all": {
+        "requests": 100,
+        "tau": 1.28,
+        "alpha": [
+          0.644,
+          0.401,
+          0.235
+        ],
+        "tokens_per_s": 11.6,
+        "matches": "100/100"
+      }
+    },
+    {
+      "label": "k3_topk4_beam2",
+      "k": 3,
+      "tree_topk": 4,
+      "tree_beam": 2,
+      "serve_s": 1595.2,
+      "exit": 0,
+      "chat": {
+        "requests": 100,
+        "tau": 1.431,
+        "alpha": [
+          0.721,
+          0.447,
+          0.264
+        ],
+        "tokens_per_s": 11.4,
+        "matches": "100/100"
+      },
+      "all": {
+        "requests": 100,
+        "tau": 1.431,
+        "alpha": [
+          0.721,
+          0.447,
+          0.264
+        ],
+        "tokens_per_s": 11.4,
+        "matches": "100/100"
+      }
+    },
+    {
+      "label": "k3_topk4_beam4",
+      "k": 3,
+      "tree_topk": 4,
+      "tree_beam": 4,
+      "serve_s": 1612.0,
+      "exit": 0,
+      "chat": {
+        "requests": 100,
+        "tau": 1.431,
+        "alpha": [
+          0.721,
+          0.447,
+          0.264
+        ],
+        "tokens_per_s": 11.4,
+        "matches": "100/100"
+      },
+      "all": {
+        "requests": 100,
+        "tau": 1.431,
+        "alpha": [
+          0.721,
+          0.447,
+          0.264
+        ],
+        "tokens_per_s": 11.4,
+        "matches": "100/100"
+      }
+    }
+  ]
+}
