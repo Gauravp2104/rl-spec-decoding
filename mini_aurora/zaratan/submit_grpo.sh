@@ -6,6 +6,7 @@
 #   bash mini_aurora/zaratan/submit_grpo.sh                       # main arms: b1 static kl grpo grpo_sync
 #   ARMS="grpo_g4 grpo_beta0 grpo_anneal grpo_nofilt grpo_shaped grpo_nounion" bash mini_aurora/zaratan/submit_grpo.sh
 #   STREAM=domain_shift N= ARMS="static kl grpo" bash mini_aurora/zaratan/submit_grpo.sh   # whole shift stream
+#   N= ARMS="kl2 kl_grpo" EXTRA="--temperature 0.7" bash mini_aurora/zaratan/submit_grpo.sh  # GRPO-03, from the kl draft
 #
 # Options (environment):
 #   ARMS="..."       arms to run (grpo_common.sh arm_args; "b1" = evaluate B1 itself, no training)
@@ -17,10 +18,13 @@ set -eo pipefail
 cd "$(dirname "$0")/../.."
 export REPO="$PWD"
 source mini_aurora/zaratan/grpo_common.sh
-export SMOKE LOCAL STREAM N EXTRA TAG B1_DIR GRPO
+export SMOKE LOCAL STREAM N EXTRA TAG B1_DIR KL_DIR GRPO
 
 ARMS="${ARMS:-b1 static kl grpo grpo_sync}"
-[ -s "$B1_DIR/latest.txt" ] || { echo "no B1 checkpoint in $B1_DIR: run grpo_prepare.sh first"; exit 1; }
+for arm in $ARMS; do
+  d=$(arm_start "$arm")
+  [ -s "$d/latest.txt" ] || { echo "no starting checkpoint for $arm in $d: run grpo_prepare.sh first"; exit 1; }
+done
 mkdir -p "$GRPO_LOGS"
 
 S=mini_aurora/zaratan

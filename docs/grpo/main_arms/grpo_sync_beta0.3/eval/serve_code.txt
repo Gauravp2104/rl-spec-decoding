@@ -1,0 +1,126 @@
+draft /home/skomma18/scratch.msai635/rl-spec-decoding/grpo/grpo_sync_mixed_beta0.3/checkpoints/draft_step013861.pt (version 13861)
+  code-00871   128 tok  τ̄ 1.31    34.9 tok/s  match=True
+  code-00553   128 tok  τ̄ 1.20   130.1 tok/s  match=True
+  code-00290   128 tok  τ̄ 1.59   157.6 tok/s  match=True
+  code-00654    78 tok  τ̄ 1.63   156.0 tok/s  match=True
+  code-00161   128 tok  τ̄ 1.61   157.0 tok/s  match=True
+  code-00996   114 tok  τ̄ 1.90   170.8 tok/s  match=True
+  code-00945   128 tok  τ̄ 1.33   139.9 tok/s  match=True
+  code-00484   128 tok  τ̄ 1.26   135.9 tok/s  match=True
+  code-00612   128 tok  τ̄ 1.26   136.6 tok/s  match=True
+  code-00898   128 tok  τ̄ 1.49   151.2 tok/s  match=True
+  code-00082   128 tok  τ̄ 1.70   164.3 tok/s  match=True
+  code-00620   128 tok  τ̄ 1.49   152.0 tok/s  match=True
+  code-00211   128 tok  τ̄ 1.51   151.6 tok/s  match=True
+  code-00425   128 tok  τ̄ 2.07   184.6 tok/s  match=True
+  code-00053   128 tok  τ̄ 1.35   142.6 tok/s  match=True
+  code-00896   128 tok  τ̄ 1.46   149.1 tok/s  match=True
+  code-00035   128 tok  τ̄ 1.89   175.9 tok/s  match=True
+  code-00177   128 tok  τ̄ 1.42   145.7 tok/s  match=True
+  code-00151   128 tok  τ̄ 1.63   158.0 tok/s  match=True
+  code-00099   128 tok  τ̄ 1.65   157.1 tok/s  match=True
+  code-00947   128 tok  τ̄ 1.55   152.3 tok/s  match=True
+  code-00831   128 tok  τ̄ 1.61   158.8 tok/s  match=True
+  code-00905   128 tok  τ̄ 1.08   126.7 tok/s  match=True
+  code-00067   128 tok  τ̄ 1.08   127.2 tok/s  match=True
+  code-00296   128 tok  τ̄ 1.91   175.7 tok/s  match=True
+  code-00271   128 tok  τ̄ 1.31   141.3 tok/s  match=True
+  code-00255   128 tok  τ̄ 1.54   154.5 tok/s  match=True
+  code-00959   128 tok  τ̄ 1.46   148.9 tok/s  match=True
+  code-00030   128 tok  τ̄ 1.31   141.5 tok/s  match=True
+  code-00418   128 tok  τ̄ 1.40   146.8 tok/s  match=True
+  code-00775    94 tok  τ̄ 2.06   182.6 tok/s  match=True
+  code-00358   128 tok  τ̄ 1.78   167.8 tok/s  match=True
+  code-00389   128 tok  τ̄ 2.05   183.8 tok/s  match=True
+  code-00103   128 tok  τ̄ 2.02   183.3 tok/s  match=True
+  code-00985   128 tok  τ̄ 1.27   138.2 tok/s  match=True
+  code-00695   128 tok  τ̄ 1.76   167.1 tok/s  match=True
+  code-00214   128 tok  τ̄ 2.26   198.5 tok/s  match=True
+  code-00540   128 tok  τ̄ 1.41   143.9 tok/s  match=True
+  code-00048   128 tok  τ̄ 1.35   143.6 tok/s  match=True
+  code-00212   128 tok  τ̄ 2.15   184.2 tok/s  match=True
+  code-00007   128 tok  τ̄ 1.70   163.9 tok/s  match=True
+  code-00113   128 tok  τ̄ 1.91   176.2 tok/s  match=True
+  code-00891   128 tok  τ̄ 2.15   188.4 tok/s  match=True
+  code-00920   128 tok  τ̄ 1.76   167.5 tok/s  match=True
+  code-00881   128 tok  τ̄ 1.65   161.0 tok/s  match=True
+  code-00117   128 tok  τ̄ 1.19   134.0 tok/s  match=True
+  code-00956   128 tok  τ̄ 2.02   184.2 tok/s  match=True
+  code-00038    99 tok  τ̄ 2.00   181.4 tok/s  match=True
+  code-00840   128 tok  τ̄ 1.53   150.7 tok/s  match=True
+  code-00791   128 tok  τ̄ 1.69   156.9 tok/s  match=True
+  code-00344    51 tok  τ̄ 1.89   167.8 tok/s  match=True
+  code-00245   128 tok  τ̄ 1.46   148.5 tok/s  match=True
+  code-00723   128 tok  τ̄ 1.83   168.9 tok/s  match=True
+  code-00924   128 tok  τ̄ 1.40   143.4 tok/s  match=True
+  code-00869   128 tok  τ̄ 1.98   179.4 tok/s  match=True
+  code-00740   127 tok  τ̄ 1.82   169.4 tok/s  match=True
+  code-00263   128 tok  τ̄ 2.05   185.2 tok/s  match=True
+  code-00635   128 tok  τ̄ 1.49   151.8 tok/s  match=True
+  code-00957   128 tok  τ̄ 1.15   130.1 tok/s  match=True
+  code-00686   128 tok  τ̄ 1.67   160.2 tok/s  match=True
+  code-00126   128 tok  τ̄ 1.95   179.2 tok/s  match=True
+  code-00934   128 tok  τ̄ 1.15   129.3 tok/s  match=True
+  code-00438   128 tok  τ̄ 1.49   152.4 tok/s  match=True
+  code-00000   128 tok  τ̄ 1.36   141.1 tok/s  match=True
+  code-00513   128 tok  τ̄ 1.45   146.2 tok/s  match=True
+  code-00247   128 tok  τ̄ 1.02   122.8 tok/s  match=True
+  code-00036   128 tok  τ̄ 1.54   155.1 tok/s  match=True
+  code-00623   128 tok  τ̄ 1.87   171.9 tok/s  match=True
+  code-00549   128 tok  τ̄ 1.31   141.4 tok/s  match=True
+  code-00547   128 tok  τ̄ 2.02   183.3 tok/s  match=True
+  code-00910   128 tok  τ̄ 1.48   147.9 tok/s  match=True
+  code-00637   128 tok  τ̄ 2.17   189.6 tok/s  match=True
+  code-00705   128 tok  τ̄ 1.17   131.6 tok/s  match=True
+  code-00982   128 tok  τ̄ 1.25   136.2 tok/s  match=True
+  code-00597   128 tok  τ̄ 1.84   169.1 tok/s  match=True
+  code-00627   128 tok  τ̄ 1.25   135.6 tok/s  match=True
+  code-00412   128 tok  τ̄ 1.12   129.6 tok/s  match=True
+  code-00646   128 tok  τ̄ 1.58   154.1 tok/s  match=True
+  code-00011   128 tok  τ̄ 1.87   171.1 tok/s  match=True
+  code-00988   107 tok  τ̄ 1.84   170.4 tok/s  match=True
+  code-00012   128 tok  τ̄ 1.65   161.0 tok/s  match=True
+  code-00569   128 tok  τ̄ 1.26   136.1 tok/s  match=True
+  code-00464   128 tok  τ̄ 0.90   115.9 tok/s  match=True
+  code-00021   128 tok  τ̄ 1.20   131.5 tok/s  match=True
+  code-00058   128 tok  τ̄ 1.87   170.1 tok/s  match=True
+  code-00980   128 tok  τ̄ 1.82   171.4 tok/s  match=True
+  code-00960   128 tok  τ̄ 1.71   161.1 tok/s  match=True
+  code-00817   128 tok  τ̄ 1.83   166.2 tok/s  match=True
+  code-00090    62 tok  τ̄ 1.35   139.2 tok/s  match=True
+  code-00398   128 tok  τ̄ 1.72   165.0 tok/s  match=True
+  code-00277   128 tok  τ̄ 1.84   169.0 tok/s  match=True
+  code-00283    82 tok  τ̄ 1.77   165.0 tok/s  match=True
+  code-00194   128 tok  τ̄ 1.31   141.2 tok/s  match=True
+  code-00580   128 tok  τ̄ 1.91   176.6 tok/s  match=True
+  code-00555   128 tok  τ̄ 1.27   139.0 tok/s  match=True
+  code-00480   128 tok  τ̄ 1.65   157.2 tok/s  match=True
+  code-00448   128 tok  τ̄ 1.02   122.6 tok/s  match=True
+  code-00626   128 tok  τ̄ 1.19   133.5 tok/s  match=True
+  code-00616   128 tok  τ̄ 1.67   161.8 tok/s  match=True
+  code-00485   101 tok  τ̄ 1.70   165.3 tok/s  match=True
+{
+  "code": {
+    "requests": 100,
+    "tau": 1.546,
+    "alpha": [
+      0.723,
+      0.496,
+      0.327
+    ],
+    "tokens_per_s": 148.6,
+    "matches": "100/100"
+  },
+  "all": {
+    "requests": 100,
+    "tau": 1.546,
+    "alpha": [
+      0.723,
+      0.496,
+      0.327
+    ],
+    "tokens_per_s": 148.6,
+    "matches": "100/100"
+  }
+}
+log → /home/skomma18/scratch.msai635/rl-spec-decoding/grpo/eval/grpo_sync_mixed_beta0.3/serve_code.jsonl
