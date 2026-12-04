@@ -61,13 +61,21 @@ def resolve_checkpoint(path: str | Path) -> Path:
     return path
 
 
-def load_stream(path: str | Path, n: int | None, domain: str | None = None, exclude: set[str] | None = None) -> list[dict]:
-    """First ``n`` stream rows (all if None), optionally one domain, skipping IDs in ``exclude``."""
-    rows = []
+def load_stream(path: str | Path, n: int | None, domain: str | None = None, exclude: set[str] | None = None,
+                skip: int = 0) -> list[dict]:
+    """``n`` stream rows (all if None) after the first ``skip``, optionally one domain, leaving out IDs in ``exclude``.
+
+    ``skip`` counts rows that pass the domain / exclude filters, so ``skip=1000`` starts right after what a run with
+    ``n=1000`` and the same filters trained on.
+    """
+    rows, seen = [], 0
     with open(path) as f:
         for line in f:
             row = json.loads(line)
             if (domain is None or row["domain"] == domain) and (not exclude or row["id"] not in exclude):
+                seen += 1
+                if seen <= skip:
+                    continue
                 rows.append(row)
                 if n is not None and len(rows) == n:
                     break
@@ -155,6 +163,8 @@ def main() -> None:
     p.add_argument("--mode", choices=["sync", "async"], default="async")
     p.add_argument("--stream", default=DEFAULT_STREAM)
     p.add_argument("-n", type=int, default=None, help="number of requests (default: the whole stream)")
+    p.add_argument("--skip", type=int, default=0,
+                   help="leave out the first N (filtered) stream rows, e.g. 1000 = the rows a -n 1000 run trained on")
     p.add_argument("--domain", default=None, choices=["chat", "code", "math"])
     p.add_argument("--include-heldout", action="store_true", help="also train on the BP-04 held-out chat requests")
     # drafting
@@ -223,7 +233,7 @@ def main() -> None:
         device=device, log_path=out / "train_log.csv", step=ckpt["step"],
     )
     pool = SamplePool(args.max_pool_size, args.buffer_threshold or trainer.samples_per_step)
-    rows = load_stream(args.stream, args.n, args.domain, None if args.include_heldout else heldout_ids())
+    rows = load_stream(args.stream, args.n, args.domain, None if args.include_heldout else heldout_ids(), args.skip)
     union = None if args.no_union else (args.union_topk, max(args.union_beam, args.union_topk))
     config = {**vars(args), "draft_file": str(ckpt_path), "start_version": ckpt["step"], "requests": len(rows),
               "samples_per_step": trainer.samples_per_step, "buffer_threshold": pool.buffer_threshold,

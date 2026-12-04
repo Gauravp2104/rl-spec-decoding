@@ -2,7 +2,7 @@
 
 import random
 
-from mini_aurora.eval.bootstrap import bootstrap_ci, tau
+from mini_aurora.eval.bootstrap import bootstrap_ci, paired_diff_ci, tau
 
 
 def _records(n: int, seed: int) -> list[dict]:
@@ -26,3 +26,24 @@ def test_ci_narrows_with_more_requests():
 
 def test_empty():
     assert bootstrap_ci([]) == (0.0, 0.0)
+    assert paired_diff_ci([], []) == (0.0, 0.0, 0.0)
+
+
+def _with_ids(records: list[dict]) -> list[dict]:
+    return [{"id": f"r{i}", **r} for i, r in enumerate(records)]
+
+
+def test_paired_diff_is_tighter_than_separate_cis():
+    a = _with_ids(_records(100, 3))
+    rnd = random.Random(4)  # b = a plus one extra accepted token on ~3% of rounds: same requests, small real gain
+    b = [{"id": r["id"], "accepted": [x + (rnd.random() < 0.03) for x in r["accepted"]]} for r in a]
+    d, lo, hi = paired_diff_ci(a, list(reversed(b)), n=500)  # pairing is by id, not order
+    assert abs(d - (tau(b) - tau(a))) < 1e-9 and 0 < lo <= d <= hi
+    sep_a, sep_b = bootstrap_ci(a, n=500), bootstrap_ci(b, n=500)
+    assert hi - lo < (sep_a[1] - sep_a[0]) / 2 and sep_b[0] < sep_a[1]  # separate CIs overlap, the paired one excludes 0
+
+
+def test_paired_uses_only_shared_ids():
+    a = _with_ids(_records(10, 5))
+    d, lo, hi = paired_diff_ci(a, a[:5], n=200)
+    assert d == tau(a[:5]) - tau(a[:5]) == 0 and lo == hi == 0

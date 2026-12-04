@@ -78,6 +78,22 @@ def test_keep_fresh():
     assert len(keep_fresh(traces, 10, None)[0]) == 3
 
 
+def test_load_stream_skip_continues_after_n(tmp_path):
+    import json
+
+    from mini_aurora.grpo.loop import load_stream
+
+    path = tmp_path / "s.jsonl"
+    path.write_text("".join(json.dumps({"id": f"r{i}", "domain": "chat" if i % 2 else "code"}) + "\n"
+                            for i in range(12)))
+    exclude = {"r1", "r4"}
+    first = load_stream(path, 4, exclude=exclude)
+    rest = load_stream(path, None, exclude=exclude, skip=4)
+    assert [r["id"] for r in first] == ["r0", "r2", "r3", "r5"]
+    assert [r["id"] for r in rest] == ["r6", "r7", "r8", "r9", "r10", "r11"]  # no overlap, nothing lost
+    assert [r["id"] for r in load_stream(path, 2, domain="chat", skip=1)] == ["r3", "r5"]
+
+
 # --- with the target -------------------------------------------------------------------------------------------
 
 needs_model = pytest.mark.skipif(
