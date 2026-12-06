@@ -30,13 +30,13 @@ def test_empty():
 
 
 def _with_ids(records: list[dict]) -> list[dict]:
-    return [{"id": f"r{i}", **r} for i, r in enumerate(records)]
+    return [{"request_id": f"r{i}", **r} for i, r in enumerate(records)]
 
 
 def test_paired_diff_is_tighter_than_separate_cis():
     a = _with_ids(_records(100, 3))
     rnd = random.Random(4)  # b = a plus one extra accepted token on ~3% of rounds: same requests, small real gain
-    b = [{"id": r["id"], "accepted": [x + (rnd.random() < 0.03) for x in r["accepted"]]} for r in a]
+    b = [{"request_id": r["request_id"], "accepted": [x + (rnd.random() < 0.03) for x in r["accepted"]]} for r in a]
     d, lo, hi = paired_diff_ci(a, list(reversed(b)), n=500)  # pairing is by id, not order
     assert abs(d - (tau(b) - tau(a))) < 1e-9 and 0 < lo <= d <= hi
     sep_a, sep_b = bootstrap_ci(a, n=500), bootstrap_ci(b, n=500)

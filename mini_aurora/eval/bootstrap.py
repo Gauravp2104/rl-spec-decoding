@@ -35,12 +35,12 @@ def bootstrap_ci(records: list[dict], n: int = 2000, seed: int = 0, level: float
 
 def paired_diff_ci(a: list[dict], b: list[dict], n: int = 2000, seed: int = 0,
                    level: float = 0.95) -> tuple[float, float, float]:
-    """(τ̄_b − τ̄_a, lower, upper) for two serves of the same requests, paired by ``id``.
+    """(τ̄_b − τ̄_a, lower, upper) for two serves of the same requests, paired by ``request_id``.
 
     Each resample draws request ids with replacement and recomputes both τ̄ on those same requests, so the
     request-to-request spread that both drafts share cancels and the interval is much tighter than two separate CIs.
     """
-    ia, ib = {r["id"]: r for r in a}, {r["id"]: r for r in b}
+    ia, ib = {r["request_id"]: r for r in a}, {r["request_id"]: r for r in b}
     ids = sorted(ia.keys() & ib.keys())
     if not ids:
         return 0.0, 0.0, 0.0
@@ -79,7 +79,7 @@ def main() -> None:
             p.error("--paired takes exactly two logs: A B")
         a, b = read_records(args.logs[0]), read_records(args.logs[1])
         d, lo, hi = paired_diff_ci(a, b, args.n, args.seed)
-        print(f"B − A: Δτ̄ {d:+.3f}  95% CI {lo:+.3f}–{hi:+.3f}  (paired over {len({r['id'] for r in a} & {r['id'] for r in b})}"
+        print(f"B − A: Δτ̄ {d:+.3f}  95% CI {lo:+.3f}–{hi:+.3f}  (paired over {len({r['request_id'] for r in a} & {r['request_id'] for r in b})}"
               f" requests)\n  A {args.logs[0]}: τ̄ {tau(a):.3f}\n  B {args.logs[1]}: τ̄ {tau(b):.3f}")
         return
     for log in args.logs:
