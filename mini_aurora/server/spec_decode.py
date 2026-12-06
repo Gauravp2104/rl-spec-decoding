@@ -18,9 +18,14 @@ Each round records the guesses kept and the draft version that proposed them (st
 ``generate_with_decode``: prompt + completion minus its last token (never run through the target), aux and
 final-norm states for each of those tokens, and a loss mask over the completion. The states are the ones the
 verify passes already computed, so a sample costs no extra target pass.
+
+``on_round`` (optional) is called after the prefill and after every round with a ``RoundEvent``: the tokens
+that round committed and which of them were draft guesses. A live demo streams the output from it; the event
+costs nothing beyond the ``tolist()`` the loop already does.
 """
 
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 import torch
@@ -34,6 +39,22 @@ from mini_aurora.server.tree import cache_keep, tree_attention_mask, tree_positi
 from mini_aurora.server.verify import sample_token, verify_greedy, verify_sampling
 
 from aurora.models.target.eagle3_target_model import Eagle3TargetOutput, HFTargetModel  # noqa: I001
+
+
+@dataclass
+class RoundEvent:
+    """What one round committed (``index`` -1 = the prefill's first token, which no draft proposed)."""
+
+    index: int
+    accepted: int  # guesses kept this round (0..K); 0 for the prefill
+    k: int
+    tokens: list[int]  # target IDs committed, in order (cut at EOS / max_new_tokens)
+    drafted: list[bool]  # per token: a draft guess the target accepted (else the target's own token)
+    seconds: float  # since the start of the call
+
+    @property
+    def prefill(self) -> bool:
+        return self.index < 0
 
 
 @dataclass
@@ -74,6 +95,7 @@ def speculative_generate(
     return_sample: bool = False,
     tree_topk: int = 1,
     tree_beam: int = 1,
+    on_round: Callable[[RoundEvent], None] | None = None,
 ) -> SpecOutput:
     """Generate after ``input_ids`` (1, n). Greedy output equals ``reference_generate`` token for token.
 
@@ -91,6 +113,21 @@ def speculative_generate(
     context, aux, last, cache = input_ids, step.aux_hidden, step.last_hidden, step.past_key_values
     next_token = sample_token(step.logits[0, -1], greedy, temperature, generator)
     out, accepted, versions = [int(next_token)], [], []
+
+    def commit(verdict_tokens: torch.Tensor, a: int) -> None:
+        """Append this round's tokens (stopping at EOS / max_new_tokens) and report them to ``on_round``."""
+        start_len = len(out)
+        for token in verdict_tokens.tolist():
+            out.append(token)
+            if token in eos or len(out) == max_new_tokens:
+                break
+        if on_round is not None:
+            new = out[start_len:]
+            on_round(RoundEvent(len(accepted) - 1, a, k, new, [i < a for i in range(len(new))],
+                                time.perf_counter() - start))
+
+    if on_round is not None:
+        on_round(RoundEvent(-1, 0, k, out[:], [False], time.perf_counter() - start))
 
     while len(out) < max_new_tokens and out[-1] not in eos:
         if tree:
@@ -117,10 +154,7 @@ def speculative_generate(
             next_token = verdict.tokens[-1]
             accepted.append(verdict.accepted)
             versions.append(drafter.version)
-            for token in verdict.tokens.tolist():
-                out.append(token)
-                if token in eos or len(out) == max_new_tokens:
-                    break
+            commit(verdict.tokens, verdict.accepted)
             continue
         proposal = drafter.propose(
             context, aux, next_token, k=k, greedy=greedy, temperature=temperature, generator=generator
@@ -148,10 +182,7 @@ def speculative_generate(
         next_token = verdict.tokens[-1]
         accepted.append(a)
         versions.append(drafter.version)
-        for token in verdict.tokens.tolist():
-            out.append(token)
-            if token in eos or len(out) == max_new_tokens:
-                break
+        commit(verdict.tokens, a)
 
     _sync(input_ids.device)
     new_ids = torch.tensor(out, device=input_ids.device)

@@ -49,8 +49,13 @@ def eos_token_ids(target: HFTargetModel) -> set[int]:
 
 
 @torch.no_grad()
-def reference_generate(target: HFTargetModel, input_ids: torch.Tensor, max_new_tokens: int = 128) -> ReferenceOutput:
-    """Greedy decoding with HF ``generate``; stops at EOS or after ``max_new_tokens``."""
+def reference_generate(
+    target: HFTargetModel, input_ids: torch.Tensor, max_new_tokens: int = 128, streamer=None
+) -> ReferenceOutput:
+    """Greedy decoding with HF ``generate``; stops at EOS or after ``max_new_tokens``.
+
+    ``streamer`` is passed to ``generate`` (an HF ``BaseStreamer``: ``put`` gets the prompt, then each new token).
+    """
     model = target.model
     start = time.perf_counter()
     out = model.generate(
@@ -62,6 +67,7 @@ def reference_generate(target: HFTargetModel, input_ids: torch.Tensor, max_new_t
         top_k=None,
         temperature=None,
         pad_token_id=model.generation_config.pad_token_id,
+        streamer=streamer,
     )
     _sync(model.device)
     return ReferenceOutput(input_ids, out[0, input_ids.shape[1] :], time.perf_counter() - start)

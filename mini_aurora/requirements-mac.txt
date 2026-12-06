@@ -6,7 +6,6 @@ transformers==4.57.1
 datasets
 accelerate
 safetensors
-huggingface_hub
 omegaconf
 pydantic
 numba
@@ -16,3 +15,5 @@ psutil
 wandb            # imported by aurora.utils.logging; run with WANDB_MODE=offline
 matplotlib
 pytest
+gradio>=5,<6     # live demo (mini_aurora/demo); 6.x pulls huggingface_hub>=1, which transformers 4.57 rejects
+huggingface_hub>=0.34,<1.0

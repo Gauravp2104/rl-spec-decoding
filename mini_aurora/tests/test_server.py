@@ -383,3 +383,32 @@ def test_tree_greedy_is_lossless(setup, trained, use_cache):
     assert torch.equal(out.new_ids, ref.new_ids)
     print(f"overfit draft, tree ({'cache' if use_cache else 'no cache'}): accepted per round {out.accepted}")
     assert out.mean_accepted >= chain.mean_accepted  # a tree never accepts less than its own best chain
+
+
+@pytest.mark.parametrize("tree", [False, True], ids=["chain", "tree"])
+def test_on_round_events_rebuild_the_output(setup, trained, tree):
+    """``on_round`` sees every committed token once, in order, with the round's accepted count (demo streaming)."""
+    target, _, prompt, ref = setup
+    events = []
+    kwargs = {"tree_topk": 2, "tree_beam": 3} if tree else {}
+    out = speculative_generate(target, Drafter(trained[0], k=3), prompt, max_new_tokens=48, on_round=events.append,
+                               **kwargs)
+    assert torch.equal(out.new_ids, ref.new_ids)
+    assert events[0].prefill and events[0].tokens == [int(out.new_ids[0])] and events[0].drafted == [False]
+    rounds = events[1:]
+    assert [e.index for e in rounds] == list(range(len(out.accepted)))
+    assert [e.accepted for e in rounds] == out.accepted
+    assert [t for e in events for t in e.tokens] == out.new_ids.tolist()
+    for e in rounds:
+        assert e.drafted == [i < e.accepted for i in range(len(e.tokens))]
+        assert len(e.tokens) <= e.accepted + 1
+    assert all(a.seconds <= b.seconds for a, b in zip(events, events[1:]))
+
+
+def test_reference_streamer(setup):
+    target, _, prompt, ref = setup
+    from mini_aurora.demo.app import _TokenStreamer
+
+    seen = []
+    out = reference_generate(target, prompt, max_new_tokens=48, streamer=_TokenStreamer(seen.append))
+    assert seen == out.new_ids.tolist() == ref.new_ids.tolist()
