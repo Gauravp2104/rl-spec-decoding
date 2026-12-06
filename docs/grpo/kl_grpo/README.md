@@ -72,3 +72,50 @@ If `$G/eval/kl_mixed` was cleaned up, the `kl` serve logs are in release `grpo02
   over training from `train_log.csv`.
 
 Cost: pilot about 0.5 H100-h; main runs 2 × (≈ 100 min train + 47 min eval) ≈ 5 H100-h. In total about 780 SU.
+
+## Results (2026-12-05)
+
+Run on Zaratan H100s from the `kl` release as above, seed 0. The pilot picked **T = 0.7**: mean `path_accepted`
+1.301 vs 1.081 at T 1.0, `informative` 0.553 (above the 0.5 floor). Main runs: 1,900 requests, 237 steps each,
+about 87 min train + 21 min eval per arm. Evaluated with `grpo_eval.sbatch` on B1's harness; `b1` and `kl` rows
+are the GRPO-02 serves in `../main_arms/` (same 100 requests, so they pair).
+
+| run | start | loss | held-out tree τ̄ (95% CI) | chain | code | math | lossless | tree tok/s |
+|---|---|---|---|---|---|---|---|---|
+| `b1` | – | – | 1.702 (1.610–1.797) | 0.970 | 1.400 | 1.369 | 400/400 | 42.8 |
+| `kl` (GRPO-02) | B1 | KL, β 1 | 1.741 (1.640–1.842) | 0.986 | 1.591 | 1.552 | 400/400 | 42.6 |
+| `kl2` | `kl` | KL only, β 1 | 1.737 (1.636–1.836) | 1.000 | 1.593 | 1.598 | 400/400 | 41.9 |
+| `kl_grpo` | `kl` | reward + KL, β 1, T 0.7 | 1.753 (1.652–1.855) | 0.993 | 1.608 | 1.593 | 400/400 | 43.4 |
+
+Paired differences (`bootstrap --paired`, 2,000 resamples over the same 100 requests):
+
+| Δτ̄ (B − A) | held-out tree | held-out chain | code | math |
+|---|---|---|---|---|
+| **`kl_grpo` − `kl2`** (headline) | **+0.016 (+0.002 to +0.030)** | −0.006 (−0.014 to +0.002) | +0.015 (+0.003 to +0.026) | −0.005 (−0.019 to +0.008) |
+| `kl2` − `kl` | −0.004 (−0.025 to +0.018) | +0.014 (+0.001 to +0.027) | +0.002 (−0.015 to +0.020) | +0.047 (+0.029 to +0.065) |
+| `kl_grpo` − `kl` | +0.011 (−0.008 to +0.033) | +0.008 (−0.004 to +0.020) | +0.017 (+0.000 to +0.035) | +0.042 (+0.022 to +0.061) |
+| `kl_grpo` − `b1` | +0.051 (+0.029 to +0.074) | +0.023 (+0.010 to +0.036) | +0.208 (+0.185 to +0.233) | +0.224 (+0.199 to +0.250) |
+
+Live numbers on the training stream (`summary.json`, `train_log.csv`):
+
+| run | live τ̄ | first 50 | last 50 | chat | code | math | sampled-path L | informative | grad norm | stale drops | Δ mean | train wall |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `kl2` | 2.438 | 2.380 | 2.590 | 1.871 | 2.761 | 2.741 | 1.400 | 0.569 | 10.4 | 0 | 0.0 | 87 min |
+| `kl_grpo` | 2.440 | 2.384 | 2.580 | 1.866 | 2.762 | 2.753 | 1.427 | 0.552 | 14.8 | 0 | 0.0 | 88 min |
+
+- **The reward adds a small, measurable gain on the held-out tree.** `kl_grpo` − `kl2` = +0.016 with a paired CI
+  that excludes 0 (+0.002 to +0.030): the success condition, but about 1% of τ̄, and the unpaired CIs overlap
+  almost fully. Code agrees (+0.015, CI above 0); the K 3 chain and math do not move.
+- **More KL training on new data adds nothing on held-out chat.** `kl2` − `kl` is −0.004 on the tree (CI contains 0);
+  it does help math (+0.047) and slightly the chain (+0.014).
+- **Both arms beat B1 clearly once paired:** +0.035 (`kl2`) and +0.051 (`kl_grpo`) on the tree, where the separate
+  CIs all contain 1.702. Shared request difficulty dominates the unpaired interval.
+- **Training:** both loops ran on-policy (Δ = 0, IS weight 1.0, no drops, no skipped steps). The reward term shows
+  up as the higher sampled-path L (1.43 vs 1.40) and grad norm (14.8 vs 10.4); `pg_loss` prints 0.000 because
+  with ratio 1 the group-normalized advantages average to 0 (the gradient is not 0). Reward moves 1.30 → 1.35
+  over training in `kl_grpo` and stays at 1.30 in `kl2`.
+- **Lossless:** 800 / 800 serves match target-only decoding.
+
+Files: `kl2/`, `kl_grpo/` with `config.json`, `summary.json`, `train_log.csv`, `requests.jsonl` and `eval/`;
+`pilot_t1.0/`, `pilot_t0.7/` with `config.json`, `summary.json`, `train_log.csv` (no eval). No checkpoints.
+Cost: pilots 2 × 10 min, main 2 × (87 + 21) min, about 3.3 H100-h ≈ 480 SU.
