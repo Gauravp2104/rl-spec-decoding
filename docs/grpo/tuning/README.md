@@ -5,7 +5,7 @@ Four `grpo` arms from B1 on the `mixed` stream (1,000 requests, held-out chat re
 c̄ 2, Δmax 4, 8 traces / step, publish every step, K 6 with the 3/8 union tree, seed 0). Evaluated with
 `grpo_eval.sbatch` on B1's harness: 100 held-out chat requests at K 6 / top-k 3 / beam 8 and chain K 3, plus 100
 code and 100 math requests on the chain, all `--check`. CI: 2,000-sample bootstrap over requests
-(`mini_aurora.eval.bootstrap`).
+(`src.eval.bootstrap`).
 
 | run | lr | β | held-out tree τ̄ (95% CI) | chain | code | math | lossless | tree tok/s |
 |---|---|---|---|---|---|---|---|---|
@@ -38,5 +38,5 @@ Live numbers on the training stream (sampled paths + union tree, `summary.json`)
 Cost: 4 × (50 min train + 21 min eval) on one H100 each, about 4.7 H100-h (≈ 680 SU). Files: per run
 `config.json`, `summary.json`, `train_log.csv`, `requests.jsonl` (per-request live log) and `eval/` (the four
 serve logs and summaries). Reproduce:
-`WORK=... GPU=h100:1 ARMS=grpo EXTRA="--lr 3e-6" TAG=lr3e-6 bash mini_aurora/zaratan/submit_grpo.sh` (and the
-other three), then `python -m mini_aurora.grpo.table <grpo root>`.
+`WORK=... GPU=h100:1 ARMS=grpo EXTRA="--lr 3e-6" TAG=lr3e-6 bash src/zaratan/submit_grpo.sh` (and the
+other three), then `python -m src.grpo.table <grpo root>`.

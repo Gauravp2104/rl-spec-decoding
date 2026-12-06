@@ -27,11 +27,11 @@ paths, not the KL loss.
 
 ```bash
 cd ~/rl-work/repo && git fetch && git switch grpo/03-kl-grpo && git pull
-bash mini_aurora/zaratan/grpo_prepare.sh             # also fetches + checks the kl draft into $GRPO/kl_release
+bash src/zaratan/grpo_prepare.sh             # also fetches + checks the kl draft into $GRPO/kl_release
 
 # 1. Pilot (train only, 200 requests, ~10–15 min each): pick T
 for T in 1.0 0.7; do
-  GPU=h100:1 N=200 NO_EVAL=1 ARMS=kl_grpo EXTRA="--temperature $T" TAG=pilot_t$T bash mini_aurora/zaratan/submit_grpo.sh
+  GPU=h100:1 N=200 NO_EVAL=1 ARMS=kl_grpo EXTRA="--temperature $T" TAG=pilot_t$T bash src/zaratan/submit_grpo.sh
 done
 #    then compare the two train_log.csv files (mean over all steps):
 python - <<'PY'
@@ -45,16 +45,16 @@ PY
 #    Pick the T with higher path_accepted as long as informative >= 0.5. If 0.7 is below 0.5, use 0.85.
 
 # 2. Main runs (both arms, train ~1 h 40 min + eval ~47 min each); T_PICK from the pilot
-GPU=h100:1 N= ARMS="kl2 kl_grpo" EXTRA="--temperature $T_PICK" bash mini_aurora/zaratan/submit_grpo.sh
+GPU=h100:1 N= ARMS="kl2 kl_grpo" EXTRA="--temperature $T_PICK" bash src/zaratan/submit_grpo.sh
 #    (EXTRA also goes to kl2: T only changes its served sample paths, not its KL-only loss, so serving stays identical.)
 
 # 3. Results
 G=~/scratch.msai635/rl-spec-decoding/grpo
-python -m mini_aurora.grpo.table $G
+python -m src.grpo.table $G
 TREE=serve_heldout_k6_topk3_beam8.jsonl
-python -m mini_aurora.eval.bootstrap --paired $G/eval/kl2_mixed/$TREE  $G/eval/kl_grpo_mixed/$TREE   # headline
-python -m mini_aurora.eval.bootstrap --paired $G/eval/kl_mixed/$TREE   $G/eval/kl_grpo_mixed/$TREE   # vs kl (GRPO-02)
-python -m mini_aurora.eval.bootstrap --paired $G/eval/b1/$TREE         $G/eval/kl_grpo_mixed/$TREE   # vs B1
+python -m src.eval.bootstrap --paired $G/eval/kl2_mixed/$TREE  $G/eval/kl_grpo_mixed/$TREE   # headline
+python -m src.eval.bootstrap --paired $G/eval/kl_mixed/$TREE   $G/eval/kl_grpo_mixed/$TREE   # vs kl (GRPO-02)
+python -m src.eval.bootstrap --paired $G/eval/b1/$TREE         $G/eval/kl_grpo_mixed/$TREE   # vs B1
 #    same for serve_code.jsonl / serve_math.jsonl / serve_heldout.jsonl (chain)
 ```
 

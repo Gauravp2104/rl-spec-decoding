@@ -1,7 +1,7 @@
 # Speculative decoding in this project
 
 How the EAGLE-3 draft and the Qwen3 target work together, how a round is verified (chain and tree), what we measure,
-and how the draft is trained. Code-level notes live next to the code (`mini_aurora/*/README.md`); the plan is in
+and how the draft is trained. Code-level notes live next to the code (`src/*/README.md`); the plan is in
 [training_plan.md](training_plan.md).
 
 ## The idea
@@ -47,7 +47,7 @@ flowchart LR
 - **Draft vocab.** The draft predicts over the 24K most frequent tokens of the mixed (chat + code + math) stream,
   not the target's 152K. `d2t` maps a draft id to a target id, `t2d` marks which target ids the draft can produce.
   A token outside the 24K can never be guessed; the target supplies it in its own token, so output stays exact.
-  Built by `python -m mini_aurora.data.vocab` → `outputs/vocab/qwen3_24k_mixed.pt`.
+  Built by `python -m src.data.vocab` → `outputs/vocab/qwen3_24k_mixed.pt`.
 
 ## Verifying a round
 
@@ -138,12 +138,12 @@ sampled the tree, and the forward-KL loss kept as an anchor. Details: [training_
 
 | piece | where |
 |---|---|
-| target load, aux capture | `mini_aurora/models/target.py` → `aurora-main/aurora/models/target/eagle3_target_model.py` |
-| draft, TTT unroll, forward-KL | `mini_aurora/models/draft.py` → `aurora-main/aurora/models/eagle3.py`, `.../draft/llama3_eagle.py` |
-| draft vocab (`d2t` / `t2d`) | `mini_aurora/models/vocab.py`, `mini_aurora/data/vocab.py` |
-| drafting (chain, tree), verify, loop | `mini_aurora/server/{drafter,verify,spec_decode}.py` |
-| CLI, request log, summary | `mini_aurora/server/{serve,log}.py` |
-| offline dump / train / evaluate | `mini_aurora/baseline/` |
-| online loop, hot-swap | `mini_aurora/online/` |
-| metrics, figures, experiment arms | `mini_aurora/eval/`, `mini_aurora/experiments/` |
-| Zaratan jobs (B1 chain, release) | `mini_aurora/zaratan/` |
+| target load, aux capture | `src/models/target.py` → `aurora-main/aurora/models/target/eagle3_target_model.py` |
+| draft, TTT unroll, forward-KL | `src/models/draft.py` → `aurora-main/aurora/models/eagle3.py`, `.../draft/llama3_eagle.py` |
+| draft vocab (`d2t` / `t2d`) | `src/models/vocab.py`, `src/data/vocab.py` |
+| drafting (chain, tree), verify, loop | `src/server/{drafter,verify,spec_decode}.py` |
+| CLI, request log, summary | `src/server/{serve,log}.py` |
+| offline dump / train / evaluate | `src/baseline/` |
+| online loop, hot-swap | `src/online/` |
+| metrics, figures, experiment arms | `src/eval/`, `src/experiments/` |
+| Zaratan jobs (B1 chain, release) | `src/zaratan/` |

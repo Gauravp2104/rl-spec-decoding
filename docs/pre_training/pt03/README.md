@@ -107,5 +107,5 @@ Files: `a0/`, `a1/` and `b1/` `results_depth.json` and `k5_*`, `k6_*` folders. R
 
 `a0/`, `a1/`, `b1/`, `15k6ep/`: `results.json` (all settings), and per setting `k3_topk{t}_beam{b}/serve_heldout.txt`
 (serve summary) and `serve_heldout.jsonl` (per-request acceptance log). Reproduce:
-`python -m mini_aurora.baseline.kaggle.push_pt03 --user <u> {a0,a1,b1,15k6ep}` (A0 and 15K/6ep attach the finished
+`python -m src.baseline.kaggle.push_pt03 --user <u> {a0,a1,b1,15k6ep}` (A0 and 15K/6ep attach the finished
 training kernel of the same Kaggle user; A1 and B1 download the release).

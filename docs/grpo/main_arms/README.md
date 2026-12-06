@@ -7,7 +7,7 @@ The main Phase 2 arms from B1 on the `mixed` stream (1,000 requests, held-out ch
 Staleness is not forced: the loop runs on-policy. Evaluated with `grpo_eval.sbatch` on B1's harness:
 - 100 held-out chat requests on the K 6 / top-k 3 / beam 8 tree and on the K 3 chain;
 - 100 code and 100 math requests on the chain;
-- all `--check`, with a 2,000-sample bootstrap CI over requests (`mini_aurora.eval.bootstrap`).
+- all `--check`, with a 2,000-sample bootstrap CI over requests (`src.eval.bootstrap`).
 
 | run | mode | lr | β | held-out tree τ̄ (95% CI) | chain | code | math | lossless | tree tok/s |
 |---|---|---|---|---|---|---|---|---|---|
@@ -46,13 +46,13 @@ Live numbers on the training stream (sampled paths + union tree, `summary.json`)
 - **Lossless everywhere**: 2,400 / 2,400 serves match target-only decoding.
 
 Notes: the `grpo_sync` eval job hit the course scratch quota after its four serves had finished, so its
-`eval/summary.json` was rebuilt from the serve logs with `mini_aurora.server.serve.summarize` (see its
+`eval/summary.json` was rebuilt from the serve logs with `src.server.serve.summarize` (see its
 `timings.json`). Cost: round 1 about 860 SU (4 trains + 4 evals), round 2 about 490 SU (2 × 55 min train + 47 min
 eval). Files: per run `config.json`, `summary.json`, `train_log.csv`, `requests.jsonl` (per-request live log) and
 `eval/` (the four serve logs and summaries); `b1/` has the eval only. Reproduce:
 
 ```
-GPU=h100:1 bash mini_aurora/zaratan/submit_grpo.sh                      # round 1: b1 static kl grpo grpo_sync
-GPU=h100:1 ARMS="grpo grpo_sync" EXTRA="--beta 0.3" TAG=beta0.3 bash mini_aurora/zaratan/submit_grpo.sh
-python -m mini_aurora.grpo.table <grpo root>
+GPU=h100:1 bash src/zaratan/submit_grpo.sh                      # round 1: b1 static kl grpo grpo_sync
+GPU=h100:1 ARMS="grpo grpo_sync" EXTRA="--beta 0.3" TAG=beta0.3 bash src/zaratan/submit_grpo.sh
+python -m src.grpo.table <grpo root>
 ```

@@ -1,0 +1,19 @@
+# Mac (Apple Silicon / MPS) dependencies for the scaled-down Aurora reproduction.
+# Aurora itself is installed with `--no-deps` to skip the CUDA/cluster-only stack
+# (mooncake-transfer-engine, ray, sglang-router, flash-attn).
+torch>=2.6
+transformers==4.57.1
+datasets
+accelerate
+safetensors
+omegaconf
+pydantic
+numba
+numpy<2.4
+tqdm
+psutil
+wandb            # imported by aurora.utils.logging; run with WANDB_MODE=offline
+matplotlib
+pytest
+gradio>=5,<6     # live demo (src/demo); 6.x pulls huggingface_hub>=1, which transformers 4.57 rejects
+huggingface_hub>=0.34,<1.0

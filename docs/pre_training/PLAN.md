@@ -84,7 +84,7 @@ Qwen3-1.7B: turn i is generated given the user turns and the target's own earlie
   rows are never dropped, so the positional held-out split stays the same as A0's;
 - log the share of turns that hit the 512 cap or loop, and the assistant-token count per arm.
 
-The same script (`mini_aurora/data/regenerate.py`, written in PT-01) produces B1's data in PT-02. Conversations
+The same script (`src/data/regenerate.py`, written in PT-01) produces B1's data in PT-02. Conversations
 already regenerated in PT-01 are reused.
 
 ## 5. Evaluation
@@ -109,7 +109,7 @@ B1. It needs no retraining and shows whether the self-distillation gain carries 
 | ID | scope | deliverables | branch |
 |---|---|---|---|
 | PT-00 | plan | this document, final; no implementation | `pt/00-plan-1p7b` |
-| PT-01 | pilot vs BP-09 | `mini_aurora/data/regenerate.py` (batched, sequential-turn greedy regeneration, resumable shards); regenerate BP-09's 900 conversations; train A1 with BP-09's config (8 ep, ~2 h on a T4); evaluate A0 and A1 (§5); generation stats; go / no-go for PT-02 (§8) | `pt/01-self-distill-data` |
+| PT-01 | pilot vs BP-09 | `src/data/regenerate.py` (batched, sequential-turn greedy regeneration, resumable shards); regenerate BP-09's 900 conversations; train A1 with BP-09's config (8 ep, ~2 h on a T4); evaluate A0 and A1 (§5); generation stats; go / no-go for PT-02 (§8) | `pt/01-self-distill-data` |
 | PT-02 | scale-up, gated on PT-01 | ~26.5K pool via `download --per-domain` + `extend_pool --train`; regenerate it; dump and 4-epoch training of B1 on Zaratan (chunked if scratch can't hold a full dump, §7); evaluate B1 (§5); results table and figures; optional tree configs | `pt/02-1p7b-27k` |
 
 ## 7. Compute and disk budget
