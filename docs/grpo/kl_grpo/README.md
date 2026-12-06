@@ -117,5 +117,6 @@ Live numbers on the training stream (`summary.json`, `train_log.csv`):
 - **Lossless:** 800 / 800 serves match target-only decoding.
 
 Files: `kl2/`, `kl_grpo/` with `config.json`, `summary.json`, `train_log.csv`, `requests.jsonl` and `eval/`;
-`pilot_t1.0/`, `pilot_t0.7/` with `config.json`, `summary.json`, `train_log.csv` (no eval). No checkpoints.
+`pilot_t1.0/`, `pilot_t0.7/` with `config.json`, `summary.json`, `train_log.csv` (no eval). Checkpoints: releases
+`grpo03-kl-grpo-v1` (`kl_grpo`) and `grpo03-kl2-v1` (`kl2`), both step 14098, with their logs and `SHA256SUMS`.
 Cost: pilots 2 × 10 min, main 2 × (87 + 21) min, about 3.3 H100-h ≈ 480 SU.
