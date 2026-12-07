@@ -1,6 +1,6 @@
 # Off-policy GRPO from B1
 
-Code: [`mini_aurora/grpo/`](../../mini_aurora/grpo/). Jobs: `mini_aurora/zaratan/grpo_*`. Proposal:
+Code: [`src/grpo/`](../../src/grpo/). Jobs: `src/zaratan/grpo_*`. Proposal:
 [§2–§5](../MSAI635_project_proposal_Group2.pdf). Starting draft: **B1** (PT-02, release
 [`pt02-b1-v1`](https://github.com/Gauravp2104/rl-spec-decoding/releases/tag/pt02-b1-v1)), a Qwen3-1.7B EAGLE-3
 draft trained on 27,475 self-distilled conversations.
@@ -67,7 +67,7 @@ Streams: `mixed` (default, first 1,000 requests) for the main table, then `domai
 ## 4. Metrics
 
 - **Held-out τ̄ at 6/3/8** (headline): compare against `b1`, with a 2,000-sample bootstrap CI over requests (PT-01 / PT-03 method;
-  `mini_aurora.eval.bootstrap`, reported by `grpo.table` as `tree_ci`).
+  `src.eval.bootstrap`, reported by `grpo.table` as `tree_ci`).
 - Live τ̄ over the stream (first / last 50, per window), the sampled paths' mean accepted length (`path_accepted`, what the policy itself
   achieves), α_i, tok/s, and losslessness (`--check` on every eval serve).
 - Training diagnostics in `train_log.csv`: reward, informative-group fraction, IS weight / truncation / clip fractions,
@@ -80,17 +80,17 @@ after the domain shift.
 
 ```bash
 # local (Mac, Qwen3-0.6B + BP-04 draft as a stand-in for B1): tests, then a smoke run
-python -m pytest -q mini_aurora/tests/test_grpo.py
-python -m mini_aurora.grpo.loop --draft outputs/baseline/checkpoints_8ep --out outputs/grpo/dev -n 6 \
+python -m pytest -q src/tests/test_grpo.py
+python -m src.grpo.loop --draft outputs/baseline/checkpoints_8ep --out outputs/grpo/dev -n 6 \
   --max-new-tokens 32 --batch-size 1 --accumulation 2 --check
 
 # Zaratan (login node): B1 + checks, smoke, then the main arms and the ablations
-bash mini_aurora/zaratan/grpo_prepare.sh
-SMOKE=1 ARMS="b1 grpo" bash mini_aurora/zaratan/submit_grpo.sh
-GPU=h100:1 bash mini_aurora/zaratan/submit_grpo.sh                       # b1 static kl grpo grpo_sync on mixed
-GPU=h100:1 ARMS="grpo_g4 grpo_beta0 grpo_anneal grpo_nofilt grpo_shaped grpo_nounion" bash mini_aurora/zaratan/submit_grpo.sh
-GPU=h100:1 STREAM=domain_shift N= ARMS="static kl grpo" bash mini_aurora/zaratan/submit_grpo.sh
-python -m mini_aurora.grpo.table ~/scratch.msai635/rl-spec-decoding/grpo  # (LOCAL=1: ~/rl-work/grpo)
+bash src/zaratan/grpo_prepare.sh
+SMOKE=1 ARMS="b1 grpo" bash src/zaratan/submit_grpo.sh
+GPU=h100:1 bash src/zaratan/submit_grpo.sh                       # b1 static kl grpo grpo_sync on mixed
+GPU=h100:1 ARMS="grpo_g4 grpo_beta0 grpo_anneal grpo_nofilt grpo_shaped grpo_nounion" bash src/zaratan/submit_grpo.sh
+GPU=h100:1 STREAM=domain_shift N= ARMS="static kl grpo" bash src/zaratan/submit_grpo.sh
+python -m src.grpo.table ~/scratch.msai635/rl-spec-decoding/grpo  # (LOCAL=1: ~/rl-work/grpo)
 ```
 
 Cost estimate (H100, 1,000 requests × 128 tokens): about 4–5 s per request with the union tree, plus about 1 s per GRPO step

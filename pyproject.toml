@@ -9,7 +9,7 @@ description = "Scaled-down Aurora (online speculative decoding) reproduction for
 requires-python = ">=3.11"
 
 [tool.setuptools.packages.find]
-include = ["mini_aurora*"]
+include = ["src*"]
 
 [tool.pytest.ini_options]
-testpaths = ["mini_aurora/tests"]
+testpaths = ["src/tests"]

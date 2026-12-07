@@ -1,7 +1,7 @@
 # GRPO: tuning, run order and ablations (Q&A)
 
 Plain-language answers about Phases 2–3 of [`../grpo/PLAN.md`](../grpo/PLAN.md). Commands use the Zaratan scripts in
-[`mini_aurora/zaratan/`](../../mini_aurora/zaratan/) (`submit_grpo.sh`, `grpo_common.sh`).
+[`src/zaratan/`](../../src/zaratan/) (`submit_grpo.sh`, `grpo_common.sh`).
 
 ## Q1. Is Phase 2 tuning used to find the right lr and β? How do we test values to pick them?
 
@@ -37,10 +37,10 @@ their held-out τ̄, we've tuned on the test set, and the final "GRPO beats B1" 
 So submit tuning runs with `NO_EVAL=1` and choose by the training-stream metrics above:
 
 ```bash
-LOCAL=1 GPU=h100:1 ARMS=grpo NO_EVAL=1 N=300 EXTRA="--lr 3e-6"   TAG=lr3e-6   bash mini_aurora/zaratan/submit_grpo.sh
-LOCAL=1 GPU=h100:1 ARMS=grpo NO_EVAL=1 N=300 EXTRA="--lr 3e-5"   TAG=lr3e-5   bash mini_aurora/zaratan/submit_grpo.sh
-LOCAL=1 GPU=h100:1 ARMS=grpo NO_EVAL=1 N=300 EXTRA="--beta 0.03" TAG=beta0.03 bash mini_aurora/zaratan/submit_grpo.sh
-LOCAL=1 GPU=h100:1 ARMS=grpo NO_EVAL=1 N=300 EXTRA="--beta 0.3"  TAG=beta0.3  bash mini_aurora/zaratan/submit_grpo.sh
+LOCAL=1 GPU=h100:1 ARMS=grpo NO_EVAL=1 N=300 EXTRA="--lr 3e-6"   TAG=lr3e-6   bash src/zaratan/submit_grpo.sh
+LOCAL=1 GPU=h100:1 ARMS=grpo NO_EVAL=1 N=300 EXTRA="--lr 3e-5"   TAG=lr3e-5   bash src/zaratan/submit_grpo.sh
+LOCAL=1 GPU=h100:1 ARMS=grpo NO_EVAL=1 N=300 EXTRA="--beta 0.03" TAG=beta0.03 bash src/zaratan/submit_grpo.sh
+LOCAL=1 GPU=h100:1 ARMS=grpo NO_EVAL=1 N=300 EXTRA="--beta 0.3"  TAG=beta0.3  bash src/zaratan/submit_grpo.sh
 ```
 
 Also run the defaults, with no `EXTRA` and `TAG=default`, so every setting is compared against the defaults at the same
@@ -82,4 +82,4 @@ any ablations already run would be wasted compute (about 6 runs × 2–3 hours).
 3. Check the results. Does `grpo` beat `b1` and `kl`?
 4. If it does, **Phase 3b:** the ablations (`grpo_g4`, `grpo_beta0`, `grpo_anneal`, `grpo_nofilt`, `grpo_shaped`,
    `grpo_nounion`), plus the domain-shift runs (`static`, `kl`, `grpo` on `STREAM=domain_shift`).
-5. **Phase 4:** collect everything with `python -m mini_aurora.grpo.table` and add bootstrap confidence intervals.
+5. **Phase 4:** collect everything with `python -m src.grpo.table` and add bootstrap confidence intervals.
