@@ -1,0 +1,168 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{wang2026aurora}
+\citation{vaswani2017attention}
+\citation{pope2023efficiently,shazeer2019fast}
+\citation{kwon2023vllm}
+\citation{stern2018blockwise,leviathan2023fast,chen2023accelerating}
+\citation{leviathan2023fast,chen2023accelerating}
+\citation{cai2024medusa}
+\citation{li2024eagle,li2025eagle3}
+\citation{miao2024specinfer,li2024eagle2}
+\citation{kwon2023vllm,zheng2024sglang}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{The decode bottleneck.}{1}{section*.1}\protected@file@percent }
+\citation{hinton2015distilling,zhou2024distillspec}
+\citation{wang2026aurora}
+\citation{shao2024deepseekmath}
+\citation{schulman2017ppo}
+\citation{espeholt2018impala}
+\citation{qwen3}
+\@writefile{toc}{\contentsline {paragraph}{Speculative decoding.}{2}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Acceptance is everything.}{2}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Optimizing acceptance directly with GRPO.}{2}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{This work.}{2}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Contributions.}{2}{section*.6}\protected@file@percent }
+\citation{stern2018blockwise}
+\citation{leviathan2023fast,chen2023accelerating}
+\citation{miao2024specinfer}
+\citation{cai2024medusa}
+\citation{li2024eagle,li2024eagle2,li2025eagle3}
+\citation{xia2024unlocking}
+\citation{kwon2023vllm}
+\citation{zheng2024sglang}
+\citation{hinton2015distilling}
+\citation{zhou2024distillspec}
+\citation{agarwal2024gkd,gu2024minillm}
+\citation{liu2024online}
+\citation{wang2026aurora}
+\citation{schulman2017ppo}
+\citation{shao2024deepseekmath}
+\citation{espeholt2018impala}
+\citation{leviathan2023fast,chen2023accelerating}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Problem statement}{3}{section.2}\protected@file@percent }
+\newlabel{sec:problem}{{2}{3}{Problem statement}{section.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Literature Review}{3}{section.3}\protected@file@percent }
+\newlabel{sec:related}{{3}{3}{Literature Review}{section.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Speculative decoding.}{3}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Training drafts by distillation.}{3}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Aurora by togetherai.}{3}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Reinforcement learning for LLMs.}{3}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Methodology}{3}{section.4}\protected@file@percent }
+\newlabel{sec:method}{{4}{3}{Methodology}{section.4}{}}
+\citation{leviathan2023fast}
+\citation{miao2024specinfer,cai2024medusa,li2024eagle2}
+\citation{shao2024deepseekmath}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces A toy round with $K = 3$. The context is ``The cat sat''; one target pass yields three tokens (accepted length $L = 2$, plus the target's correction).}}{4}{table.caption.11}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:toy}{{1}{4}{A toy round with $K = 3$. The context is ``The cat sat''; one target pass yields three tokens (accepted length $L = 2$, plus the target's correction)}{table.caption.11}{}}
+\newlabel{eq:accept}{{1}{4}{Methodology}{equation.1}{}}
+\newlabel{eq:residual}{{2}{4}{Methodology}{equation.2}{}}
+\newlabel{eq:alpha}{{3}{4}{Methodology}{equation.3}{}}
+\newlabel{eq:tau}{{4}{4}{Methodology}{equation.4}{}}
+\newlabel{eq:reward}{{5}{4}{Methodology}{equation.5}{}}
+\newlabel{eq:objective}{{6}{4}{Methodology}{equation.6}{}}
+\citation{espeholt2018impala}
+\citation{schulman2017ppo}
+\citation{li2025eagle3,wang2026aurora}
+\citation{li2024eagle,li2025eagle3}
+\citation{wang2026aurora}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces GRPO settings (defaults; the arms in Section~\ref {sec:results} change one or two of them).}}{5}{table.caption.12}\protected@file@percent }
+\newlabel{tab:hparams}{{2}{5}{GRPO settings (defaults; the arms in Section~\ref {sec:results} change one or two of them)}{table.caption.12}{}}
+\newlabel{eq:adv}{{7}{5}{Methodology}{equation.7}{}}
+\newlabel{eq:grpo}{{9}{5}{Methodology}{equation.9}{}}
+\newlabel{eq:kl}{{10}{5}{Methodology}{equation.10}{}}
+\newlabel{eq:total}{{11}{5}{Methodology}{equation.11}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}System architecture}{5}{section.5}\protected@file@percent }
+\newlabel{sec:architecture}{{5}{5}{System architecture}{section.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces One speculative round. The EAGLE-3 draft (green) reads target hidden states from layers 1/13/24 and proposes a token tree; the frozen target verifies it in one pass and commits the longest correct path (green). Each path's accepted length $L_j$ is the GRPO reward.}}{6}{figure.caption.13}\protected@file@percent }
+\newlabel{fig:arch}{{1}{6}{One speculative round. The EAGLE-3 draft (green) reads target hidden states from layers 1/13/24 and proposes a token tree; the frozen target verifies it in one pass and commits the longest correct path (green). Each path's accepted length $L_j$ is the GRPO reward}{figure.caption.13}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces The online loop, with one request traced through it (right). Serving never waits for training: each request leaves a trace whose sampled paths and accepted lengths become a GRPO group, and the updated draft is hot-swapped into the server. With $c_{\mathrm  {pg}} = 0$ the trainer is Aurora's forward-KL loop.}}{6}{figure.caption.14}\protected@file@percent }
+\newlabel{fig:loop}{{2}{6}{The online loop, with one request traced through it (right). Serving never waits for training: each request leaves a trace whose sampled paths and accepted lengths become a GRPO group, and the updated draft is hot-swapped into the server. With $c_{\mathrm {pg}} = 0$ the trainer is Aurora's forward-KL loop}{figure.caption.14}{}}
+\citation{vicuna2023}
+\citation{codealpaca}
+\citation{cobbe2021gsm8k}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Data collected, processed and curated for the Qwen3-1.7B drafts.}}{7}{table.caption.18}\protected@file@percent }
+\newlabel{tab:data}{{3}{7}{Data collected, processed and curated for the Qwen3-1.7B drafts}{table.caption.18}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Data preparation and curation}{7}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:data}{{5.1}{7}{Data preparation and curation}{subsection.5.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Request pools and streams.}{7}{section*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Draft vocabulary.}{7}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Self-distilled corpus.}{7}{section*.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Draft training}{7}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:drafttraining}{{5.2}{7}{Draft training}{subsection.5.2}{}}
+\citation{efron1993bootstrap}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Phase 1 (Qwen3-0.6B target, $K = 3$ chain, Aurora's forward-KL online training). $\bar  {\tau }$ over the whole stream and per domain.}}{8}{table.caption.22}\protected@file@percent }
+\newlabel{tab:phase1}{{4}{8}{Phase 1 (Qwen3-0.6B target, $K = 3$ chain, Aurora's forward-KL online training). $\taubar $ over the whole stream and per domain}{table.caption.22}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Offline drafts for Qwen3-1.7B on the 100 held-out chat requests ($K = 3$ chain unless noted). All serves 100/100 lossless. Teacher-forced accuracy is not comparable between ShareGPT-900 and Distill-900/Distill-27K (different held-out dumps).}}{8}{table.caption.23}\protected@file@percent }
+\newlabel{tab:pretrain}{{5}{8}{Offline drafts for Qwen3-1.7B on the 100 held-out chat requests ($K = 3$ chain unless noted). All serves 100/100 lossless. Teacher-forced accuracy is not comparable between ShareGPT-900 and Distill-900/Distill-27K (different held-out dumps)}{table.caption.23}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Experimental setup}{8}{section.6}\protected@file@percent }
+\newlabel{sec:setup}{{6}{8}{Experimental setup}{section.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{Hardware.}{8}{section*.19}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Evaluation harness.}{8}{section*.20}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Arms.}{8}{section*.21}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Results}{8}{section.7}\protected@file@percent }
+\newlabel{sec:results}{{7}{8}{Results}{section.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Draft Training: data scale and self-distillation}{8}{subsection.7.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Held-out chat $\bar  {\tau }$ by drafting configuration ($K/\text  {top-}k/\text  {beam}$; chain = top-$k$ 1). All serves are lossless. 95\% CIs for Distill-27K: chain 0.921--1.022, 6/3/8 1.610--1.797.}}{9}{table.caption.24}\protected@file@percent }
+\newlabel{tab:trees}{{6}{9}{Held-out chat $\taubar $ by drafting configuration ($K/\text {top-}k/\text {beam}$; chain = top-$k$ 1). All serves are lossless. 95\% CIs for Distill-27K: chain 0.921--1.022, 6/3/8 1.610--1.797}{table.caption.24}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Phase 2 arms from Distill-27K on the mixed stream (1,000 requests, 125 steps, one H100 each). Held-out chat on the 6/3/8 tree (95\% bootstrap CI) and on the $K = 3$ chain; code and math on the chain. All 3,600 serves are lossless.}}{9}{table.caption.25}\protected@file@percent }
+\newlabel{tab:grpo}{{7}{9}{Phase 2 arms from Distill-27K on the mixed stream (1,000 requests, 125 steps, one H100 each). Held-out chat on the 6/3/8 tree (95\% bootstrap CI) and on the $K = 3$ chain; code and math on the chain. All 3,600 serves are lossless}{table.caption.25}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Draft trees and depth}{9}{subsection.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}GRPO from Distill-27K: tuning and main arms}{9}{subsection.7.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.4}GRPO reward on top of full-strength KL}{9}{subsection.7.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.5}Losslessness and throughput}{9}{subsection.7.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces GRPO-03: from the \texttt  {kl} draft, 1,900 new requests, 237 steps, $\beta = 1$. All 800 serves of the two new arms are lossless.}}{10}{table.caption.26}\protected@file@percent }
+\newlabel{tab:grpo3}{{8}{10}{GRPO-03: from the \code {kl} draft, 1,900 new requests, 237 steps, $\beta = 1$. All 800 serves of the two new arms are lossless}{table.caption.26}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Per-position acceptance on the held-out chat requests with the 6/3/8 tree. The online-trained \texttt  {kl\_grpo} draft improves every depth; $\bar  {\tau }= \DOTSB \sum@ \slimits@ _i \alpha _i$.}}{10}{figure.caption.27}\protected@file@percent }
+\newlabel{fig:alpha}{{3}{10}{Per-position acceptance on the held-out chat requests with the 6/3/8 tree. The online-trained \code {kl\_grpo} draft improves every depth; $\taubar = \sum _i \alpha _i$}{figure.caption.27}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Limitations and future scope}{10}{section.8}\protected@file@percent }
+\newlabel{sec:limitations}{{8}{10}{Limitations and future scope}{section.8}{}}
+\@writefile{toc}{\contentsline {paragraph}{Limitations.}{10}{section*.28}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Future scope.}{10}{section*.29}\protected@file@percent }
+\citation{paszke2019pytorch}
+\citation{wolf2020transformers}
+\citation{wang2026aurora}
+\citation{qwen3}
+\bibstyle{unsrtnat}
+\bibdata{references}
+\bibcite{wang2026aurora}{{1}{2026}{{Wang et~al.}}{{Wang, Bie, Li, Zhou, Shao, Wang, Liu, Wu, May, Yanamandra, Zhang, Zhang, Dao, Liang, Athiwaratkun, Song, Xu, and Wu}}}
+\bibcite{vaswani2017attention}{{2}{2017}{{Vaswani et~al.}}{{Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, and Polosukhin}}}
+\bibcite{pope2023efficiently}{{3}{2023}{{Pope et~al.}}{{Pope, Douglas, Chowdhery, Devlin, Bradbury, Heek, Xiao, Agrawal, and Dean}}}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{11}{section.9}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Individual contributions}}{11}{table.caption.31}\protected@file@percent }
+\newlabel{tab:contrib}{{9}{11}{Individual contributions}{table.caption.31}{}}
+\@writefile{toc}{\contentsline {paragraph}{Implementation tools.}{11}{section*.32}\protected@file@percent }
+\newlabel{sec:artifacts}{{9}{11}{Implementation tools}{section*.33}{}}
+\@writefile{toc}{\contentsline {paragraph}{Source code and artifacts.}{11}{section*.34}\protected@file@percent }
+\bibcite{shazeer2019fast}{{4}{2019}{{Shazeer}}{{}}}
+\bibcite{kwon2023vllm}{{5}{2023}{{Kwon et~al.}}{{Kwon, Li, Zhuang, Sheng, Zheng, Yu, Gonzalez, Zhang, and Stoica}}}
+\bibcite{stern2018blockwise}{{6}{2018}{{Stern et~al.}}{{Stern, Shazeer, and Uszkoreit}}}
+\bibcite{leviathan2023fast}{{7}{2023}{{Leviathan et~al.}}{{Leviathan, Kalman, and Matias}}}
+\bibcite{chen2023accelerating}{{8}{2023}{{Chen et~al.}}{{Chen, Borgeaud, Irving, Lespiau, Sifre, and Jumper}}}
+\bibcite{cai2024medusa}{{9}{2024}{{Cai et~al.}}{{Cai, Li, Geng, Peng, Lee, Chen, and Dao}}}
+\bibcite{li2024eagle}{{10}{2024{}}{{Li et~al.}}{{Li, Wei, Zhang, and Zhang}}}
+\bibcite{li2025eagle3}{{11}{2025}{{Li et~al.}}{{Li, Wei, Zhang, and Zhang}}}
+\bibcite{miao2024specinfer}{{12}{2024}{{Miao et~al.}}{{Miao, Oliaro, Zhang, Cheng, Wang, Zhang, Wong, Zhu, Yang, Shi, Shi, Chen, Arfeen, Abhyankar, and Jia}}}
+\bibcite{li2024eagle2}{{13}{2024{}}{{Li et~al.}}{{Li, Wei, Zhang, and Zhang}}}
+\bibcite{zheng2024sglang}{{14}{2024}{{Zheng et~al.}}{{Zheng, Yin, Xie, Sun, Huang, Yu, Cao, Kozyrakis, Stoica, Gonzalez, Barrett, and Sheng}}}
+\bibcite{hinton2015distilling}{{15}{2015}{{Hinton et~al.}}{{Hinton, Vinyals, and Dean}}}
+\bibcite{zhou2024distillspec}{{16}{2024}{{Zhou et~al.}}{{Zhou, Lyu, Rawat, Menon, Rostamizadeh, Kumar, Kagy, and Agarwal}}}
+\bibcite{shao2024deepseekmath}{{17}{2024}{{Shao et~al.}}{{Shao, Wang, Zhu, Xu, Song, Bi, Zhang, Zhang, Li, Wu, and Guo}}}
+\bibcite{schulman2017ppo}{{18}{2017}{{Schulman et~al.}}{{Schulman, Wolski, Dhariwal, Radford, and Klimov}}}
+\bibcite{espeholt2018impala}{{19}{2018}{{Espeholt et~al.}}{{Espeholt, Soyer, Munos, Simonyan, Mnih, Ward, Doron, Firoiu, Harley, Dunning, Legg, and Kavukcuoglu}}}
+\bibcite{qwen3}{{20}{2025}{{Qwen Team}}{{}}}
+\bibcite{xia2024unlocking}{{21}{2024}{{Xia et~al.}}{{Xia, Yang, Dong, Wang, Li, Ge, Liu, Li, and Sui}}}
+\bibcite{agarwal2024gkd}{{22}{2024}{{Agarwal et~al.}}{{Agarwal, Vieillard, Zhou, Stanczyk, Ramos, Geist, and Bachem}}}
+\bibcite{gu2024minillm}{{23}{2024}{{Gu et~al.}}{{Gu, Dong, Wei, and Huang}}}
+\bibcite{liu2024online}{{24}{2024}{{Liu et~al.}}{{Liu, Hu, Bailis, Cheung, Deng, Stoica, and Zhang}}}
+\bibcite{vicuna2023}{{25}{2023}{{Chiang et~al.}}{{Chiang, Li, Lin, Sheng, Wu, Zhang, Zheng, Zhuang, Zhuang, Gonzalez, Stoica, and Xing}}}
+\bibcite{codealpaca}{{26}{2023}{{Chaudhary}}{{}}}
+\bibcite{cobbe2021gsm8k}{{27}{2021}{{Cobbe et~al.}}{{Cobbe, Kosaraju, Bavarian, Chen, Jun, Kaiser, Plappert, Tworek, Hilton, Nakano, Hesse, and Schulman}}}
+\bibcite{efron1993bootstrap}{{28}{1993}{{Efron and Tibshirani}}{{}}}
+\bibcite{paszke2019pytorch}{{29}{2019}{{Paszke et~al.}}{{Paszke, Gross, Massa, Lerer, Bradbury, Chanan, Killeen, Lin, Gimelshein, Antiga, et~al.}}}
+\bibcite{wolf2020transformers}{{30}{2020}{{Wolf et~al.}}{{Wolf, Debut, Sanh, Chaumond, Delangue, Moi, Cistac, Rault, Louf, Funtowicz, et~al.}}}
+\gdef \@abspage@last{13}

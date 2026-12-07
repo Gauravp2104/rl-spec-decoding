@@ -1,0 +1,1377 @@
+% MSAI-635 final report, Group 2.
+% Template: "Style and Template for Preprints (arXiv, bio-arXiv)" (Overleaf, arxiv.sty by G. Kour).
+% Build: put this file next to the template's arxiv.sty, then  pdflatex -> bibtex -> pdflatex -> pdflatex
+% (or latexmk -pdf report.tex). The bibliography is embedded below and written to references.bib on the first run.
+
+% arxiv.sty from the template (github.com/kourgeorge/arxiv-style), embedded so the file compiles on its own.
+\begin{filecontents}[overwrite]{arxiv.sty}
+\NeedsTeXFormat{LaTeX2e}
+
+\ProcessOptions\relax
+
+% fonts
+\renewcommand{\rmdefault}{ptm}
+\renewcommand{\sfdefault}{phv}
+
+% set page geometry
+\usepackage[verbose=true,letterpaper]{geometry}
+\AtBeginDocument{
+  \newgeometry{
+    textheight=9in,
+    textwidth=6.5in,
+    top=1in,
+    headheight=14pt,
+    headsep=25pt,
+    footskip=30pt
+  }
+}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\flushbottom
+\sloppy
+
+
+
+
+\newcommand{\shorttitle}{\@title}
+
+\usepackage{fancyhdr}
+\fancyhf{}
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyheadoffset{0pt}
+\rhead{\scshape \footnotesize \@ifundefined{headeright}{}{\headeright}}
+\chead{\shorttitle}
+\cfoot{\thepage}
+
+
+%Handling Keywords
+\def\keywordname{{\bfseries \emph{Keywords}}}%
+\def\keywords#1{\par\addvspace\medskipamount{\rightskip=0pt plus1cm
+\def\and{\ifhmode\unskip\nobreak\fi\ $\cdot$
+}\noindent\keywordname\enspace\ignorespaces#1\par}}
+
+% font sizes with reduced leading
+\renewcommand{\normalsize}{%
+  \@setfontsize\normalsize\@xpt\@xipt
+  \abovedisplayskip      7\p@ \@plus 2\p@ \@minus 5\p@
+  \abovedisplayshortskip \z@ \@plus 3\p@
+  \belowdisplayskip      \abovedisplayskip
+  \belowdisplayshortskip 4\p@ \@plus 3\p@ \@minus 3\p@
+}
+\normalsize
+\renewcommand{\small}{%
+  \@setfontsize\small\@ixpt\@xpt
+  \abovedisplayskip      6\p@ \@plus 1.5\p@ \@minus 4\p@
+  \abovedisplayshortskip \z@  \@plus 2\p@
+  \belowdisplayskip      \abovedisplayskip
+  \belowdisplayshortskip 3\p@ \@plus 2\p@   \@minus 2\p@
+}
+\renewcommand{\footnotesize}{\@setfontsize\footnotesize\@ixpt\@xpt}
+\renewcommand{\scriptsize}{\@setfontsize\scriptsize\@viipt\@viiipt}
+\renewcommand{\tiny}{\@setfontsize\tiny\@vipt\@viipt}
+\renewcommand{\large}{\@setfontsize\large\@xiipt{14}}
+\renewcommand{\Large}{\@setfontsize\Large\@xivpt{16}}
+\renewcommand{\LARGE}{\@setfontsize\LARGE\@xviipt{20}}
+\renewcommand{\huge}{\@setfontsize\huge\@xxpt{23}}
+\renewcommand{\Huge}{\@setfontsize\Huge\@xxvpt{28}}
+
+% sections with less space
+\providecommand{\section}{}
+\renewcommand{\section}{%
+  \@startsection{section}{1}{\z@}%
+                {-2.0ex \@plus -0.5ex \@minus -0.2ex}%
+                { 1.5ex \@plus  0.3ex \@minus  0.2ex}%
+                {\large\bf\raggedright}%
+}
+\providecommand{\subsection}{}
+\renewcommand{\subsection}{%
+  \@startsection{subsection}{2}{\z@}%
+                {-1.8ex \@plus -0.5ex \@minus -0.2ex}%
+                { 0.8ex \@plus  0.2ex}%
+                {\normalsize\bf\raggedright}%
+}
+\providecommand{\subsubsection}{}
+\renewcommand{\subsubsection}{%
+  \@startsection{subsubsection}{3}{\z@}%
+                {-1.5ex \@plus -0.5ex \@minus -0.2ex}%
+                { 0.5ex \@plus  0.2ex}%
+                {\normalsize\bf\raggedright}%
+}
+\providecommand{\paragraph}{}
+\renewcommand{\paragraph}{%
+  \@startsection{paragraph}{4}{\z@}%
+                {1.5ex \@plus 0.5ex \@minus 0.2ex}%
+                {-1em}%
+                {\normalsize\bf}%
+}
+\providecommand{\subparagraph}{}
+\renewcommand{\subparagraph}{%
+  \@startsection{subparagraph}{5}{\z@}%
+                {1.5ex \@plus 0.5ex \@minus 0.2ex}%
+                {-1em}%
+                {\normalsize\bf}%
+}
+\providecommand{\subsubsubsection}{}
+\renewcommand{\subsubsubsection}{%
+  \vskip5pt{\noindent\normalsize\rm\raggedright}%
+}
+
+% float placement
+\renewcommand{\topfraction      }{0.85}
+\renewcommand{\bottomfraction   }{0.4}
+\renewcommand{\textfraction     }{0.1}
+\renewcommand{\floatpagefraction}{0.7}
+
+\newlength{\@abovecaptionskip}\setlength{\@abovecaptionskip}{7\p@}
+\newlength{\@belowcaptionskip}\setlength{\@belowcaptionskip}{\z@}
+
+\setlength{\abovecaptionskip}{\@abovecaptionskip}
+\setlength{\belowcaptionskip}{\@belowcaptionskip}
+
+% swap above/belowcaptionskip lengths for tables
+\renewenvironment{table}
+  {\setlength{\abovecaptionskip}{\@belowcaptionskip}%
+   \setlength{\belowcaptionskip}{\@abovecaptionskip}%
+   \@float{table}}
+  {\end@float}
+
+% footnote formatting
+\setlength{\footnotesep }{6.65\p@}
+\setlength{\skip\footins}{9\p@ \@plus 4\p@ \@minus 2\p@}
+\renewcommand{\footnoterule}{\kern-3\p@ \hrule width 12pc \kern 2.6\p@}
+\setcounter{footnote}{0}
+
+% paragraph formatting
+\setlength{\parindent}{\z@}
+\setlength{\parskip  }{5.5\p@}
+
+% list formatting
+\setlength{\topsep       }{4\p@ \@plus 1\p@   \@minus 2\p@}
+\setlength{\partopsep    }{1\p@ \@plus 0.5\p@ \@minus 0.5\p@}
+\setlength{\itemsep      }{2\p@ \@plus 1\p@   \@minus 0.5\p@}
+\setlength{\parsep       }{2\p@ \@plus 1\p@   \@minus 0.5\p@}
+\setlength{\leftmargin   }{3pc}
+\setlength{\leftmargini  }{\leftmargin}
+\setlength{\leftmarginii }{2em}
+\setlength{\leftmarginiii}{1.5em}
+\setlength{\leftmarginiv }{1.0em}
+\setlength{\leftmarginv  }{0.5em}
+\def\@listi  {\leftmargin\leftmargini}
+\def\@listii {\leftmargin\leftmarginii
+              \labelwidth\leftmarginii
+              \advance\labelwidth-\labelsep
+              \topsep  2\p@ \@plus 1\p@    \@minus 0.5\p@
+              \parsep  1\p@ \@plus 0.5\p@ \@minus 0.5\p@
+              \itemsep \parsep}
+\def\@listiii{\leftmargin\leftmarginiii
+              \labelwidth\leftmarginiii
+              \advance\labelwidth-\labelsep
+              \topsep    1\p@ \@plus 0.5\p@ \@minus 0.5\p@
+              \parsep    \z@
+              \partopsep 0.5\p@ \@plus 0\p@ \@minus 0.5\p@
+              \itemsep \topsep}
+\def\@listiv {\leftmargin\leftmarginiv
+              \labelwidth\leftmarginiv
+              \advance\labelwidth-\labelsep}
+\def\@listv  {\leftmargin\leftmarginv
+              \labelwidth\leftmarginv
+              \advance\labelwidth-\labelsep}
+\def\@listvi {\leftmargin\leftmarginvi
+              \labelwidth\leftmarginvi
+              \advance\labelwidth-\labelsep}
+
+% create title
+\providecommand{\maketitle}{}
+\renewcommand{\maketitle}{%
+  \par
+  \begingroup
+    \renewcommand{\thefootnote}{\fnsymbol{footnote}}
+    % for perfect author name centering
+    %\renewcommand{\@makefnmark}{\hbox to \z@{$^{\@thefnmark}$\hss}}
+    % The footnote-mark was overlapping the footnote-text,
+    % added the following to fix this problem               (MK)
+    \long\def\@makefntext##1{%
+      \parindent 1em\noindent
+      \hbox to 1.8em{\hss $\m@th ^{\@thefnmark}$}##1
+    }
+    \thispagestyle{empty}
+    \@maketitle
+    \@thanks
+    %\@notice
+  \endgroup
+  \let\maketitle\relax
+  \let\thanks\relax
+}
+
+% rules for title box at top of first page
+\newcommand{\@toptitlebar}{
+  \hrule height 2\p@
+  \vskip 0.25in
+  \vskip -\parskip%
+}
+\newcommand{\@bottomtitlebar}{
+  \vskip 0.29in
+  \vskip -\parskip
+  \hrule height 2\p@
+  \vskip 0.09in%
+}
+
+% create title (includes both anonymized and non-anonymized versions)
+\providecommand{\@maketitle}{}
+\renewcommand{\@maketitle}{%
+  \vbox{%
+    \hsize\textwidth
+    \linewidth\hsize
+    \vskip 0.1in
+    \@toptitlebar
+    \centering
+    {\LARGE\sc \@title\par}
+    \@bottomtitlebar
+    \@ifundefined{undertitle}{}{\textsc{\undertitle}\\}
+    \vskip 0.1in
+    \def\And{%
+      \end{tabular}\hfil\linebreak[0]\hfil%
+      \begin{tabular}[t]{c}\bf\rule{\z@}{24\p@}\ignorespaces%
+    }
+    \def\AND{%
+      \end{tabular}\hfil\linebreak[4]\hfil%
+      \begin{tabular}[t]{c}\bf\rule{\z@}{24\p@}\ignorespaces%
+    }
+    \begin{tabular}[t]{c}\bf\rule{\z@}{24\p@}\@author\end{tabular}%
+  % \vskip 0.4in \@minus 0.1in \center{\@date}   \vskip 0.2in
+  }
+}
+
+% add conference notice to bottom of first page
+\newcommand{\ftype@noticebox}{8}
+\newcommand{\@notice}{%
+  % give a bit of extra room back to authors on first page
+  \enlargethispage{2\baselineskip}%
+  \@float{noticebox}[b]%
+    \footnotesize\@noticestring%
+  \end@float%
+}
+
+% abstract styling
+\renewenvironment{abstract}
+{
+  \centerline
+  {\large \bfseries \scshape Abstract}
+  \begin{quote}
+}
+{
+  \end{quote}
+}
+
+\endinput
+\end{filecontents}
+
+\begin{filecontents}[overwrite]{references.bib}
+@article{wang2026aurora,
+  title   = {When {RL} Meets Adaptive Speculative Training: A Unified Training--Serving System},
+  author  = {Wang, J. and Bie, F. and Li, J. and Zhou, Z. and Shao, Z. and Wang, Y. and Liu, Y. and Wu, Q. and May, A. and Yanamandra, S. and Zhang, Y. and Zhang, C. and Dao, T. and Liang, P. and Athiwaratkun, B. and Song, S. L. and Xu, C. and Wu, X.},
+  journal = {arXiv preprint arXiv:2602.06932},
+  year    = {2026}
+}
+@inproceedings{pope2023efficiently,
+  title     = {Efficiently Scaling Transformer Inference},
+  author    = {Pope, Reiner and Douglas, Sholto and Chowdhery, Aakanksha and Devlin, Jacob and Bradbury, James and Heek, Jonathan and Xiao, Kefan and Agrawal, Shivani and Dean, Jeff},
+  booktitle = {Proceedings of Machine Learning and Systems (MLSys)},
+  year      = {2023}
+}
+@article{shazeer2019fast,
+  title   = {Fast Transformer Decoding: One Write-Head is All You Need},
+  author  = {Shazeer, Noam},
+  journal = {arXiv preprint arXiv:1911.02150},
+  year    = {2019}
+}
+@inproceedings{leviathan2023fast,
+  title     = {Fast Inference from Transformers via Speculative Decoding},
+  author    = {Leviathan, Yaniv and Kalman, Matan and Matias, Yossi},
+  booktitle = {Proceedings of the 40th International Conference on Machine Learning (ICML)},
+  year      = {2023}
+}
+@article{chen2023accelerating,
+  title   = {Accelerating Large Language Model Decoding with Speculative Sampling},
+  author  = {Chen, Charlie and Borgeaud, Sebastian and Irving, Geoffrey and Lespiau, Jean-Baptiste and Sifre, Laurent and Jumper, John},
+  journal = {arXiv preprint arXiv:2302.01318},
+  year    = {2023}
+}
+@inproceedings{stern2018blockwise,
+  title     = {Blockwise Parallel Decoding for Deep Autoregressive Models},
+  author    = {Stern, Mitchell and Shazeer, Noam and Uszkoreit, Jakob},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2018}
+}
+@inproceedings{li2024eagle,
+  title     = {{EAGLE}: Speculative Sampling Requires Rethinking Feature Uncertainty},
+  author    = {Li, Yuhui and Wei, Fangyun and Zhang, Chao and Zhang, Hongyang},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning (ICML)},
+  year      = {2024}
+}
+@inproceedings{li2024eagle2,
+  title     = {{EAGLE-2}: Faster Inference of Language Models with Dynamic Draft Trees},
+  author    = {Li, Yuhui and Wei, Fangyun and Zhang, Chao and Zhang, Hongyang},
+  booktitle = {Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year      = {2024}
+}
+@article{li2025eagle3,
+  title   = {{EAGLE-3}: Scaling up Inference Acceleration of Large Language Models via Training-Time Test},
+  author  = {Li, Yuhui and Wei, Fangyun and Zhang, Chao and Zhang, Hongyang},
+  journal = {arXiv preprint arXiv:2503.01840},
+  year    = {2025}
+}
+@inproceedings{cai2024medusa,
+  title     = {Medusa: Simple {LLM} Inference Acceleration Framework with Multiple Decoding Heads},
+  author    = {Cai, Tianle and Li, Yuhong and Geng, Zhengyang and Peng, Hongwu and Lee, Jason D. and Chen, Deming and Dao, Tri},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning (ICML)},
+  year      = {2024}
+}
+@inproceedings{miao2024specinfer,
+  title     = {{SpecInfer}: Accelerating Large Language Model Serving with Tree-based Speculative Inference and Verification},
+  author    = {Miao, Xupeng and Oliaro, Gabriele and Zhang, Zhihao and Cheng, Xinhao and Wang, Zeyu and Zhang, Zhengxin and Wong, Rae Ying Yee and Zhu, Alan and Yang, Lijie and Shi, Xiaoxiang and Shi, Chunan and Chen, Zhuoming and Arfeen, Daiyaan and Abhyankar, Reyna and Jia, Zhihao},
+  booktitle = {Proceedings of the 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)},
+  year      = {2024}
+}
+@inproceedings{zhou2024distillspec,
+  title     = {{DistillSpec}: Improving Speculative Decoding via Knowledge Distillation},
+  author    = {Zhou, Yongchao and Lyu, Kaifeng and Rawat, Ankit Singh and Menon, Aditya Krishna and Rostamizadeh, Afshin and Kumar, Sanjiv and Kagy, Jean-Fran{\c{c}}ois and Agarwal, Rishabh},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024}
+}
+@inproceedings{liu2024online,
+  title     = {Online Speculative Decoding},
+  author    = {Liu, Xiaoxuan and Hu, Lanxiang and Bailis, Peter and Cheung, Alvin and Deng, Zhijie and Stoica, Ion and Zhang, Hao},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning (ICML)},
+  year      = {2024}
+}
+@inproceedings{xia2024unlocking,
+  title     = {Unlocking Efficiency in Large Language Model Inference: A Comprehensive Survey of Speculative Decoding},
+  author    = {Xia, Heming and Yang, Zhe and Dong, Qingxiu and Wang, Peiyi and Li, Yongqi and Ge, Tao and Liu, Tianyu and Li, Wenjie and Sui, Zhifang},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2024},
+  year      = {2024}
+}
+@article{hinton2015distilling,
+  title   = {Distilling the Knowledge in a Neural Network},
+  author  = {Hinton, Geoffrey and Vinyals, Oriol and Dean, Jeff},
+  journal = {arXiv preprint arXiv:1503.02531},
+  year    = {2015}
+}
+@inproceedings{agarwal2024gkd,
+  title     = {On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes},
+  author    = {Agarwal, Rishabh and Vieillard, Nino and Zhou, Yongchao and Stanczyk, Piotr and Ramos, Sabela and Geist, Matthieu and Bachem, Olivier},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024}
+}
+@inproceedings{gu2024minillm,
+  title     = {{MiniLLM}: Knowledge Distillation of Large Language Models},
+  author    = {Gu, Yuxian and Dong, Li and Wei, Furu and Huang, Minlie},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024}
+}
+@article{schulman2017ppo,
+  title   = {Proximal Policy Optimization Algorithms},
+  author  = {Schulman, John and Wolski, Filip and Dhariwal, Prafulla and Radford, Alec and Klimov, Oleg},
+  journal = {arXiv preprint arXiv:1707.06347},
+  year    = {2017}
+}
+@article{shao2024deepseekmath,
+  title   = {{DeepSeekMath}: Pushing the Limits of Mathematical Reasoning in Open Language Models},
+  author  = {Shao, Zhihong and Wang, Peiyi and Zhu, Qihao and Xu, Runxin and Song, Junxiao and Bi, Xiao and Zhang, Haowei and Zhang, Mingchuan and Li, Y. K. and Wu, Y. and Guo, Daya},
+  journal = {arXiv preprint arXiv:2402.03300},
+  year    = {2024}
+}
+@inproceedings{espeholt2018impala,
+  title     = {{IMPALA}: Scalable Distributed Deep-{RL} with Importance Weighted Actor-Learner Architectures},
+  author    = {Espeholt, Lasse and Soyer, Hubert and Munos, Remi and Simonyan, Karen and Mnih, Vlad and Ward, Tom and Doron, Yotam and Firoiu, Vlad and Harley, Tim and Dunning, Iain and Legg, Shane and Kavukcuoglu, Koray},
+  booktitle = {Proceedings of the 35th International Conference on Machine Learning (ICML)},
+  year      = {2018}
+}
+@inproceedings{vaswani2017attention,
+  title     = {Attention Is All You Need},
+  author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, {\L}ukasz and Polosukhin, Illia},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2017}
+}
+@article{qwen3,
+  title   = {{Qwen3} Technical Report},
+  author  = {{Qwen Team}},
+  journal = {arXiv preprint arXiv:2505.09388},
+  year    = {2025}
+}
+@misc{vicuna2023,
+  title        = {Vicuna: An Open-Source Chatbot Impressing {GPT-4} with 90\%* {ChatGPT} Quality},
+  author       = {Chiang, Wei-Lin and Li, Zhuohan and Lin, Zi and Sheng, Ying and Wu, Zhanghao and Zhang, Hao and Zheng, Lianmin and Zhuang, Siyuan and Zhuang, Yonghao and Gonzalez, Joseph E. and Stoica, Ion and Xing, Eric P.},
+  howpublished = {LMSYS blog, \url{https://lmsys.org/blog/2023-03-30-vicuna/}},
+  year         = {2023}
+}
+@misc{codealpaca,
+  title        = {Code Alpaca: An Instruction-following {LLaMA} Model for Code Generation},
+  author       = {Chaudhary, Sahil},
+  howpublished = {\url{https://github.com/sahil280114/codealpaca}},
+  year         = {2023}
+}
+@article{cobbe2021gsm8k,
+  title   = {Training Verifiers to Solve Math Word Problems},
+  author  = {Cobbe, Karl and Kosaraju, Vineet and Bavarian, Mohammad and Chen, Mark and Jun, Heewoo and Kaiser, Lukasz and Plappert, Matthias and Tworek, Jerry and Hilton, Jacob and Nakano, Reiichiro and Hesse, Christopher and Schulman, John},
+  journal = {arXiv preprint arXiv:2110.14168},
+  year    = {2021}
+}
+@inproceedings{kwon2023vllm,
+  title     = {Efficient Memory Management for Large Language Model Serving with {PagedAttention}},
+  author    = {Kwon, Woosuk and Li, Zhuohan and Zhuang, Siyuan and Sheng, Ying and Zheng, Lianmin and Yu, Cody Hao and Gonzalez, Joseph E. and Zhang, Hao and Stoica, Ion},
+  booktitle = {Proceedings of the 29th Symposium on Operating Systems Principles (SOSP)},
+  year      = {2023}
+}
+@inproceedings{zheng2024sglang,
+  title     = {{SGLang}: Efficient Execution of Structured Language Model Programs},
+  author    = {Zheng, Lianmin and Yin, Liangsheng and Xie, Zhiqiang and Sun, Chuyue and Huang, Jeff and Yu, Cody Hao and Cao, Shiyi and Kozyrakis, Christos and Stoica, Ion and Gonzalez, Joseph E. and Barrett, Clark and Sheng, Ying},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2024}
+}
+@inproceedings{wolf2020transformers,
+  title     = {Transformers: State-of-the-Art Natural Language Processing},
+  author    = {Wolf, Thomas and Debut, Lysandre and Sanh, Victor and Chaumond, Julien and Delangue, Clement and Moi, Anthony and Cistac, Pierric and Rault, Tim and Louf, R{\'e}mi and Funtowicz, Morgan and others},
+  booktitle = {Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations},
+  year      = {2020}
+}
+@inproceedings{paszke2019pytorch,
+  title     = {{PyTorch}: An Imperative Style, High-Performance Deep Learning Library},
+  author    = {Paszke, Adam and Gross, Sam and Massa, Francisco and Lerer, Adam and Bradbury, James and Chanan, Gregory and Killeen, Trevor and Lin, Zeming and Gimelshein, Natalia and Antiga, Luca and others},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2019}
+}
+@book{efron1993bootstrap,
+  title     = {An Introduction to the Bootstrap},
+  author    = {Efron, Bradley and Tibshirani, Robert J.},
+  publisher = {Chapman \& Hall/CRC},
+  year      = {1993}
+}
+\end{filecontents}
+
+\documentclass{article}
+
+\usepackage{arxiv}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{doi}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont={bf,sf},textfont=it,labelsep=period,skip=6pt,margin=6pt]{caption}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+\definecolor{tgt}{HTML}{DCE6F2}
+\definecolor{drf}{HTML}{E2F0D9}
+\definecolor{trn}{HTML}{FCE4D6}
+\definecolor{acc}{HTML}{2E7D32}
+\definecolor{rej}{HTML}{C62828}
+
+\newcommand{\taubar}{\bar{\tau}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{Optimizing Online Speculative Decoding using GRPO}
+
+
+\author{
+  Gaurav Prakash \\
+  UID 122250130 \\
+  \And
+  Sanjana Kommareddy \\
+  UID 122099364 \\
+  \And
+  Simran Kharbanda \\
+  UID 122283671 \\
+}
+
+\renewcommand{\shorttitle}{Off-Policy GRPO for Online Speculative Decoding}
+
+\hypersetup{
+  pdftitle={Optimizing Online Speculative Decoding using GRPO},
+  pdfauthor={Gaurav Prakash, Sanjana Kommareddy, Simran Kharbanda},
+  pdfkeywords={speculative decoding, EAGLE-3, online distillation, reinforcement learning, GRPO},
+}
+
+\begin{document}
+\maketitle
+\vspace{\baselineskip}
+
+\begin{abstract}
+Decode-phase inference is memory-bandwidth bound: accelerators sit mostly idle waiting on weight traffic, so latency
+scales with model size regardless of available compute. Speculative decoding recovers this idle compute by having a
+small \emph{draft} model cheaply propose several future tokens, which the large \emph{target} model verifies in one
+forward pass---at roughly the memory cost of generating a single token. Correct guesses are kept, the first mismatch
+is replaced by the target's own token, and the output remains exactly what the target alone would produce. Speed-up
+is governed primarily by the acceptance length, making draft training the central problem. Aurora
+\citep{wang2026aurora} trains an EAGLE-3 draft online from hidden states the inference server already computes, but
+optimizes a forward-KL distillation proxy. We reproduce this online loop at small scale, pre-train a strong
+self-distilled draft for Qwen3-1.7B, and add a Group Relative Policy Optimization (GRPO) objective, built to handle stale traces, that rewards accepted
+length directly, using sampled draft-tree paths as groups. All outputs remain lossless; online training clearly
+improves acceptance, and on top of a full-strength distillation anchor, the reward yields a small but statistically
+measurable further gain.
+\end{abstract}
+
+\keywords{speculative decoding \and EAGLE-3 \and online distillation \and Group Relative Policy Optimization}
+
+\vspace{0.6em}
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small
+\textbf{\textsf{Source code and data availability.}} All softcopy artifacts of this project are available online.
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
+  \item \textbf{Source code:} \url{https://github.com/Gauravp2104/rl-spec-decoding} (training, serving, GRPO,
+        evaluation, data pipeline, GPU job scripts, run configurations and logs; listed in full under \hyperref[sec:artifacts]{\emph{Source code and artifacts}} at the end).
+  \item \textbf{Trained drafts and self-distilled corpus:}
+        \url{https://github.com/Gauravp2104/rl-spec-decoding/releases} (checkpoints with SHA-256 checksums).
+  \item \textbf{Public datasets:} ShareGPT
+        (\url{https://huggingface.co/datasets/Aeala/ShareGPT_Vicuna_unfiltered}), CodeAlpaca-20k
+        (\url{https://huggingface.co/datasets/sahil2801/CodeAlpaca-20k}) and GSM8K
+        (\url{https://huggingface.co/datasets/openai/gsm8k}).
+  \item \textbf{Target model:} Qwen3-1.7B (\url{https://huggingface.co/Qwen/Qwen3-1.7B}).
+\end{itemize}}}
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+
+\paragraph{The decode bottleneck.} Large language models built on the transformer \citep{vaswani2017attention}
+generate text autoregressively: each new token depends on all previous ones, so a response of $n$ tokens needs $n$
+sequential forward passes. Inference has two phases. In the \emph{prefill} phase the prompt is processed in one
+parallel pass, which keeps the accelerator's arithmetic units busy. In the \emph{decode} phase, which dominates the
+latency of a long response, every pass processes a single new token per sequence. Yet each pass must still read
+every weight of the model, together with the key--value (KV) cache of all previous tokens, from high-bandwidth
+memory. At batch size 1 a weight stored in 16 bits is used for about two floating-point operations per token, an
+arithmetic intensity of roughly one operation per byte. A modern accelerator such as an NVIDIA H100 can perform on
+the order of 300 operations in the time it moves one byte from memory, so during decoding it uses well under 1\% of
+its compute and spends almost all of its time waiting on memory traffic
+\citep{pope2023efficiently,shazeer2019fast}. Decode latency is therefore set by memory bandwidth: a lower bound is
+the model size divided by the bandwidth, so latency grows linearly with model size however much compute is
+available. Batching many requests raises arithmetic intensity and throughput, but it does not make any individual
+request faster, and the KV cache of each additional sequence competes for the same memory
+\citep{kwon2023vllm}. Interactive applications, agents and long reasoning traces are latency-bound, and for them
+the idle compute is pure waste.
+
+\paragraph{Speculative decoding.} The key observation is that a forward pass over a few tokens costs almost the
+same as a pass over one: the weights are read once either way, and the extra arithmetic fills compute that would
+otherwise sit idle. Speculative decoding \citep{stern2018blockwise,leviathan2023fast,chen2023accelerating} exploits
+this. A small, cheap \emph{draft} model guesses the next $K$ tokens, and the large \emph{target} model scores all
+$K$ guesses in a single forward pass, at roughly the memory cost of generating one token. Guesses are accepted from
+left to right as long as they agree with the target. At the first disagreement the target's own token is emitted and
+the round ends, so each target pass yields between 1 and $K + 1$ tokens. A rejection-sampling acceptance rule
+\citep{leviathan2023fast,chen2023accelerating} guarantees that the output distribution is \emph{exactly} the
+target's, and under greedy decoding the output is token-for-token identical. Speculative decoding is therefore
+lossless: the draft can only change how fast the text is produced, never what is produced. Drafts range from
+separate small language models to extra decoding heads on the target \citep{cai2024medusa} and to lightweight
+heads that read the target's hidden states, such as EAGLE \citep{li2024eagle,li2025eagle3}. Proposing a tree of
+candidate continuations instead of a single chain, and verifying the whole tree in one pass with a tree attention
+mask \citep{miao2024specinfer,li2024eagle2}, raises acceptance further. These techniques now ship in production
+serving engines \citep{kwon2023vllm,zheng2024sglang}.
+
+\paragraph{Acceptance is everything.} The speed-up is governed primarily by the \emph{acceptance length}
+$\taubar$, the mean number of drafted tokens the target accepts per round; each round produces $\taubar + 1$ tokens
+for one target pass. Draft quality is thus the central problem. Drafts are usually trained \emph{offline}, by
+distilling the target on a fixed corpus \citep{hinton2015distilling,zhou2024distillspec}, and then deployed frozen.
+Aurora \citep{wang2026aurora}, the base paper of this project, argues that this train-then-deploy pipeline does not
+match production serving: live traffic drifts across domains, languages and tasks, so a frozen draft decays, and a
+newly released target has no draft at all (the \emph{day-0} problem). Aurora instead trains an EAGLE-3 draft
+continuously from the hidden states the serving engine already computes, and hot-swaps the updated weights into the
+running server. It describes this as asynchronous reinforcement learning, but its training signal is still
+forward-KL distillation against the target's next-token distribution, which is only a proxy for acceptance. The
+probability that a drafted token is accepted is $\alpha = \sum_v \min(p(v), q(v)) = 1 - \mathrm{TV}(p, q)$, and the
+expected number of tokens per round compounds along the draft, because a rejection at position 1 discards every
+later guess. Forward KL spends capacity on matching the target's low-probability tail, weights all positions
+equally, and is blind to this compounding.
+
+\paragraph{Optimizing acceptance directly with GRPO.} Speculative decoding has unusually favourable properties for
+reinforcement learning. The reward we care about, the accepted length, is computed by the verifier on every round
+anyway, so rewards cost nothing. Because verification is lossless for \emph{any} draft, the policy can be optimized
+aggressively: a bad update only costs speed, never output quality. Group Relative Policy Optimization (GRPO)
+\citep{shao2024deepseekmath} removes the learned critic of PPO \citep{schulman2017ppo} by comparing several
+rollouts from the same state and normalizing each reward by the group's mean and standard deviation. Draft trees
+supply such groups for free: if the draft samples several paths from the same context, the target verifies all of
+them in the same single pass, and each path's accepted length is its reward. In an asynchronous server the traces
+are drafted by a slightly stale copy of the draft, so we pair GRPO with truncated importance weights and a
+staleness filter, in the style of off-policy actor--learner systems \citep{espeholt2018impala}, and we keep Aurora's
+distillation loss as a dense anchor that stabilizes training when rewards are sparse. The result is a training
+objective aligned with the serving metric, which makes Aurora's reinforcement-learning framing literal rather than
+conceptual.
+
+\paragraph{This work.} We reproduce Aurora's online training loop at small scale, pre-train a strong self-distilled
+EAGLE-3 draft for Qwen3-1.7B \citep{qwen3}, and add the GRPO objective on top of the distillation loss, evaluating
+every variant on held-out requests with confidence intervals and a lossless check on every output.
+Section~\ref{sec:problem} states the problem and our approach, Section~\ref{sec:related} reviews related work, Section~\ref{sec:method} presents the method, from draft-and-verify and its acceptance rule to the GRPO objective, Section~\ref{sec:architecture} describes the system, the data and the draft training, and Sections~\ref{sec:setup} to~\ref{sec:limitations} report the evaluation, results and limitations.
+
+\paragraph{Contributions.}
+\begin{itemize}
+  \item A curated data pipeline: three domain request streams (chat/code/math), a 24K draft vocabulary, and a 27.5K
+        conversation (13.3M token) self-distilled corpus generated by the Qwen3-1.7B target.
+  \item Distill-27K, a Qwen3-1.7B EAGLE-3 draft trained on 27.5K self-distilled conversations (released as a checkpoint) that reaches $\taubar = 1.702$ on held-out chat
+        with a 6/3/8 tree, $3.2\times$ the 900-conversation ShareGPT draft on the same tree.
+  \item A GRPO trainer for draft models, built for stale (off-policy) traces, in which a \emph{group} is the set of
+        sampled draft-tree paths verified in one target pass, the reward is each path's accepted length, and
+        Aurora's KL loss is kept as an anchor. To our knowledge this is the first application of GRPO to
+        speculative-decoding drafts.
+  \item A controlled evaluation with paired bootstrap confidence intervals across nine training arms, including a
+        KL-only control at matched data and steps.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Problem statement}
+\label{sec:problem}
+
+Given a frozen target model $p$ and a stream of live requests whose distribution drifts over time, we want a draft
+policy $q_\theta$, trained online from the traces the inference server already produces, that maximizes the number of
+drafted tokens accepted per verification round without ever changing the target's output. We approach this in three
+steps. First, we train a strong EAGLE-3 draft for a Qwen3-1.7B target on
+conversations whose answers were regenerated by the target itself, which serves as the common starting point. Second,
+we train that draft online with a GRPO objective whose reward is the accepted length reported by the verifier, keeping
+the distillation loss as an anchor, and compare it against forward-KL training on the same stream. Success means
+a higher held-out acceptance length than both the static draft and the forward-KL baseline, with confidence
+intervals that separate them, and 100\% lossless outputs.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Literature Review}
+\label{sec:related}
+
+\paragraph{Speculative decoding.} Blockwise parallel decoding \citep{stern2018blockwise} introduced
+draft-and-verify; speculative sampling \citep{leviathan2023fast,chen2023accelerating} made it exact for sampling.
+SpecInfer \citep{miao2024specinfer} verifies token trees, Medusa \citep{cai2024medusa} adds parallel decoding heads to
+the target, and EAGLE/EAGLE-2/EAGLE-3 \citep{li2024eagle,li2024eagle2,li2025eagle3} draft from target features with
+static and dynamic trees. \citet{xia2024unlocking} survey the field. Production engines such as vLLM
+\citep{kwon2023vllm} and SGLang \citep{zheng2024sglang} ship EAGLE-style speculative decoding.
+
+\paragraph{Training drafts by distillation.} Drafts are almost always trained by knowledge distillation
+\citep{hinton2015distilling} from the target. DistillSpec \citep{zhou2024distillspec} shows that matching the
+distillation data and divergence to the decoding strategy, in particular using on-policy data generated by the
+draft and the target, improves acceptance; on-policy and reverse-KL distillation of LLMs
+\citep{agarwal2024gkd,gu2024minillm} make the same point for general distillation. Online speculative decoding
+\citep{liu2024online} first proposed updating the draft continuously from the queries a deployed system receives.
+
+\paragraph{Aurora by togetherai.} Aurora \citep{wang2026aurora} builds a unified training--serving system for
+speculative decoding. An SGLang server with EAGLE-3 serves requests and, as a by-product of every verification
+pass, exports the target's auxiliary hidden states (three layers) and final-layer states for each request through a
+Mooncake transfer store. A separate FSDP2 trainer consumes these traces and updates the draft, and new weights are
+published through a shared file system and hot-swapped into the running server every $N$ training steps. Training
+and serving run asynchronously, with a bounded sample pool providing back-pressure. Aurora supports two
+deployment modes: \emph{with draft} (start from an offline-trained draft and adapt) and \emph{day-0} (start from a
+randomly initialized draft for a newly released target). Its \textbf{distillation objective} is EAGLE-3's training-time-test loss (Eq.~\ref{eq:kl}): the draft is unrolled on its own predictions for a few steps, and at each step it minimizes the forward KL between the target's next-token distribution, computed from the target's own LM head and \emph{pruned to the draft vocabulary}, and the draft's prediction, with geometrically decaying weights. Aurora reports that online adaptation recovers quickly from domain
+shift and that day-0 training reaches useful acceptance within hours of traffic. It casts the system as
+asynchronous RL (the server is the actor, the trainer the learner), but the update is distillation, not a policy
+gradient on acceptance. This gap motivates our work.
+
+\paragraph{Reinforcement learning for LLMs.} PPO \citep{schulman2017ppo} optimizes a clipped importance-weighted
+surrogate. GRPO \citep{shao2024deepseekmath} removes PPO's critic by sampling a group of $G$ responses to the same
+prompt and normalizing each reward by the group mean and standard deviation. Off-policy actor--learner systems such
+as IMPALA \citep{espeholt2018impala} correct for stale behaviour policies with truncated importance weights; we use
+the same correction because in an asynchronous server the policy that drafted a trace may be several versions
+behind the trainer.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Methodology}
+\label{sec:method}
+
+Let $x_{<t}$ be the committed context, $p(\cdot \mid x_{<t})$ the target's next-token distribution and $q$ the
+draft's. One round of speculative decoding has three steps:
+\begin{enumerate}
+  \item \textbf{Draft.} The draft proposes $a_1, \dots, a_K$ autoregressively, $a_i \sim q(\cdot \mid x_{<t}, a_{<i})$
+        (or $a_i = \arg\max q$).
+  \item \textbf{Verify.} The target runs \emph{one} forward pass over $x_{<t}, a_1, \dots, a_K$ and obtains
+        $p(\cdot \mid x_{<t}, a_{<i})$ for every $i = 1, \dots, K+1$ in parallel.
+  \item \textbf{Accept.} Guesses are checked from left to right with the acceptance rule below. At the first
+        rejection the target supplies a replacement token and the round ends; if all $K$ guesses survive, the target
+        adds a bonus token from $p(\cdot \mid x_{<t}, a_{\le K})$.
+\end{enumerate}
+Each round therefore emits between 1 and $K + 1$ tokens for a single target pass. Table~\ref{tab:toy} shows a toy
+round.
+
+\begin{table}[h]
+  \centering
+  \caption{A toy round with $K = 3$. The context is ``The cat sat''; one target pass yields three tokens
+  (accepted length $L = 2$, plus the target's correction).}
+  \label{tab:toy}
+  \begin{tabular}{llll}
+    \toprule
+    guess & draft & target's argmax & outcome \\
+    \midrule
+    $a_1$ & ``on''   & ``on''  & \textcolor{acc}{accept} \\
+    $a_2$ & ``the''  & ``the'' & \textcolor{acc}{accept} \\
+    $a_3$ & ``sofa'' & ``mat'' & \textcolor{rej}{reject}, emit ``mat'' \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The acceptance step is a form of rejection sampling \citep{leviathan2023fast,chen2023accelerating}. Writing $p$ and
+$q$ for the two distributions at the current position, a drafted token $a \sim q$ is accepted with probability
+\begin{equation}
+  \Pr[\text{accept } a] = \min\!\left(1, \frac{p(a)}{q(a)}\right),
+  \label{eq:accept}
+\end{equation}
+and on rejection a replacement is drawn from the residual distribution
+\begin{equation}
+  p_{\mathrm{res}}(v) = \frac{\max\big(0,\, p(v) - q(v)\big)}{\sum_{u} \max\big(0,\, p(u) - q(u)\big)}.
+  \label{eq:residual}
+\end{equation}
+The overall probability that a draft token is accepted is
+\begin{equation}
+  \alpha = \sum_{v} q(v) \min\!\left(1, \frac{p(v)}{q(v)}\right) = \sum_{v} \min\big(p(v), q(v)\big)
+  = 1 - \mathrm{TV}(p, q),
+  \label{eq:alpha}
+\end{equation}
+and the emitted token $y$ has exactly the target's distribution:
+$\Pr[y = v] = \min(p(v), q(v)) + (1 - \alpha)\, p_{\mathrm{res}}(v) = \min(p(v), q(v)) + \max(0, p(v) - q(v)) = p(v)$,
+because the normalizer of Eq.~\ref{eq:residual} equals $1 - \alpha$. Applied position by position, this makes
+speculative decoding \emph{lossless} for any draft: the draft changes only how many tokens a target pass yields,
+never which tokens are produced. Under greedy decoding, which we use in all experiments, $p$ is a point mass on the
+target's argmax and the rule reduces to keeping $a_i$ while $a_i = \arg\max p(\cdot \mid x_{<t}, a_{<i})$ and then
+emitting the target's argmax, so the output is token-for-token identical to target-only decoding. If acceptances were
+independent with rate $\alpha$, a round would yield $\frac{1 - \alpha^{K+1}}{1 - \alpha}$ tokens in expectation
+\citep{leviathan2023fast}; with a draft step costing a fraction $c$ of a target step, the wall-clock speed-up is
+$\frac{1 - \alpha^{K+1}}{(1 - \alpha)(Kc + 1)}$. In practice acceptance falls with depth, because the draft conditions
+on its own earlier guesses, so we measure the per-position acceptance $\alpha_i$ (the fraction of rounds in which
+guess $i$ survives) and the mean accepted length over $R$ rounds,
+\begin{equation}
+  \taubar = \frac{1}{R}\sum_{r=1}^{R} L_r = \sum_{i=1}^{K} \alpha_i, \qquad L_r \in \{0, \dots, K\},
+  \label{eq:tau}
+\end{equation}
+so that a target pass yields $\taubar + 1$ tokens. $\taubar$ does not depend on hardware and is the headline metric
+of Aurora and of this report.
+
+A chain bets on a single continuation. \textbf{Tree drafting} \citep{miao2024specinfer,cai2024medusa,li2024eagle2}
+keeps the top-$k$ children per node and the best $b$ nodes per depth, and verifies the whole tree in one target pass
+with a tree attention mask; the longest accepted path is committed. The 6/3/8 tree ($K/k/b$) used throughout verifies
+44 nodes per pass. Because every node is scored in the same pass, trees also supply GRPO groups for free: during
+training the served draft $\mu$ samples $G = 8$ paths of depth $K = 6$ at temperature $T$, storing the behaviour
+log-probability $\log\mu(a_{j,i} \mid s_{j,i})$ of each token, and these paths are verified together with the
+deterministic 6/3/8 tree. The output is still exactly the target's, the served $\taubar$ never drops below that of the
+deterministic tree, and each sampled path $j$ gets its accepted length $L_j$ from the same pass.
+
+We cast each verification round as one episode. The state $s_i = (x_{<t}, h_t, a_{<i})$ contains the committed
+context, the target's auxiliary hidden states $h_t$ and the draft tokens proposed so far; the action
+$a_i \in \mathcal{V}_{\mathrm{draft}}$ is the next drafted token, sampled from the policy $q_\theta(\cdot \mid s_i)$;
+the environment is the target's verifier. The reward of a drafted path $a = (a_1, \dots, a_K)$ is
+\begin{equation}
+  R(a) = L(a) - \lambda\kappa\big(K - L(a)\big) + \eta\,\mathbb{1}\left[L(a) = K\right],
+  \label{eq:reward}
+\end{equation}
+where $\kappa$ is the cost of a wasted draft token relative to a target pass, $\lambda$ trades acceptance against that
+waste and $\eta$ is an optional bonus for a fully accepted path. With $\lambda = \eta = 0$, used in all reported runs,
+the reward is exactly the accepted length, the quantity that determines speed-up. Training and serving run
+concurrently, so traces are drafted by a behaviour policy $\mu = q_{\theta_{v-\Delta}}$ that is $\Delta$ weight
+versions behind the trainer, while the request distribution $\mathcal{D}_\tau$ drifts. The goal is
+\begin{equation}
+  \max_\theta\; \mathbb{E}_{x \sim \mathcal{D}_\tau}\, \mathbb{E}_{a \sim q_\theta(\cdot \mid x)}\big[R(a)\big]
+  \quad \text{subject to losslessness,}
+  \label{eq:objective}
+\end{equation}
+learned from stale traces without slowing the server. The constraint is satisfied by construction
+(Eq.~\ref{eq:accept}--\ref{eq:alpha}), so the policy can be optimized aggressively: a poor update can only cost speed.
+
+The $G$ paths of a round share their context and form a GRPO group \citep{shao2024deepseekmath}. Instead of a learned
+critic, each path's advantage is its reward normalized within the group,
+\begin{equation}
+  \hat{A}_j = \frac{R_j - \operatorname{mean}_{k}(R_k)}{\operatorname{std}_{k}(R_k) + \epsilon}.
+  \label{eq:adv}
+\end{equation}
+A group in which all paths have the same reward has $\hat{A} = 0$ and carries no signal; such \emph{flat} groups are
+left out of the average, and the fraction of \emph{informative} groups is logged. Following the verifier's semantics,
+the reward gradient reaches guesses $1, \dots, L_j + 1$ only, the tokens the verifier actually examined; we write
+$m_{j,i} \in \{0, 1\}$ for this mask. Three policies are involved: the behaviour policy $\mu$ that drafted the trace,
+the policy $\pi_{\mathrm{old}}$ that the current update starts from, and the current draft $\pi_\theta = q_\theta$.
+Following off-policy actor--learner methods \citep{espeholt2018impala}, we factorize the ratio $\pi_\theta / \mu$ into
+a truncated importance weight that corrects for staleness and a clipped trust-region ratio \citep{schulman2017ppo},
+\begin{equation}
+  w_{j,i} = \min\!\left(\frac{\pi_{\mathrm{old}}(a_{j,i} \mid s_{j,i})}{\mu(a_{j,i} \mid s_{j,i})}, \bar{c}\right),
+  \qquad
+  \rho_{j,i} = \frac{\pi_\theta(a_{j,i} \mid s_{j,i})}{\pi_{\mathrm{old}}(a_{j,i} \mid s_{j,i})},
+\end{equation}
+and maximize
+\begin{equation}
+  \mathcal{J}_{\mathrm{GRPO}}(\theta) = \frac{1}{|\mathcal{P}|} \sum_{j \in \mathcal{P}}
+  \frac{1}{\sum_i m_{j,i}} \sum_{i=1}^{K} m_{j,i}\, w_{j,i}\,
+  \min\!\Big(\rho_{j,i}\hat{A}_j,\; \operatorname{clip}(\rho_{j,i}, 1 - \varepsilon, 1 + \varepsilon)\,\hat{A}_j\Big),
+  \label{eq:grpo}
+\end{equation}
+where $\mathcal{P}$ is the set of paths in informative groups among the step's traces; traces with staleness
+$\Delta > \Delta_{\max}$ are dropped before the step. The policy-gradient term is combined with Aurora's distillation
+loss, EAGLE-3's training-time-test objective \citep{li2025eagle3,wang2026aurora}: on the same requests the draft is
+unrolled on its own predictions for $T_{\mathrm{ttt}} = 3$ steps, and at step $i$ it matches the target's next-token
+distribution pruned and renormalized to the draft vocabulary, $\tilde p$, with geometrically decaying weights,
+\begin{equation}
+  \mathcal{L}_{\mathrm{KL}}(\theta) = \sum_{i=0}^{T_{\mathrm{ttt}}-1} \gamma^{i}\;
+  \mathbb{E}_{t}\Big[\mathrm{KL}\big(\,\tilde{p}(\cdot \mid x_{<t+i+1}) \,\big\|\, q_\theta(\cdot \mid s_{t,i})\big)\Big],
+  \qquad \gamma = 0.8,
+  \label{eq:kl}
+\end{equation}
+where $s_{t,i}$ is the draft's state after $i$ self-conditioned steps. The full loss is
+\begin{equation}
+  \mathcal{L}(\theta) = -\,c_{\mathrm{pg}}\, \mathcal{J}_{\mathrm{GRPO}}(\theta) + \beta\, \mathcal{L}_{\mathrm{KL}}(\theta).
+  \label{eq:total}
+\end{equation}
+The KL term is a dense anchor that keeps the draft close to the target's distribution when rewards are sparse, and
+with $c_{\mathrm{pg}} = 0$ the loss is exactly Aurora's. Recomputing $\log\pi_\theta$ for all $R \times G$ paths needs
+one causal draft pass over the request plus $K - 1$ single-position steps, and a unit test asserts that it reproduces
+the behaviour log-probs exactly. Table~\ref{tab:hparams} lists the settings.
+
+\begin{table}[t]
+  \centering
+  \caption{GRPO settings (defaults; the arms in Section~\ref{sec:results} change one or two of them).}
+  \label{tab:hparams}
+  \small
+  \begin{tabular}{lll}
+    \toprule
+    symbol & meaning & value \\
+    \midrule
+    $G$ & sampled paths per round (group size) & 8 \\
+    $K$; union tree & draft depth; deterministic tree verified with the samples & 6; top-$k$ 3, beam 8 \\
+    $T$ & behaviour sampling temperature & 1.0 (0.7 in GRPO-03) \\
+    $\lambda, \kappa, \eta$ & reward shaping (Eq.~\ref{eq:reward}) & 0, 0, 0 \\
+    $\varepsilon$; $\bar{c}$ & clip range; importance-weight truncation & 0.2; 2 \\
+    $\Delta_{\max}$ & maximum staleness (versions) & 4 \\
+    $\beta$; $c_{\mathrm{pg}}$ & KL anchor weight; policy-gradient weight & 0.1; 1 \\
+    -- & optimizer, learning rate, clip & AdamW, $10^{-5}$, 0.5 \\
+    -- & traces per step; publish interval & 8; every step \\
+    -- & max new tokens per request; seed & 128; 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{System architecture}
+\label{sec:architecture}
+
+The draft is an EAGLE-3 head \citep{li2024eagle,li2025eagle3}: instead of a separate small language model, it is a
+single transformer decoder layer that reads the target's hidden states (Figure~\ref{fig:arch}). The target,
+Qwen3-1.7B (28 layers, hidden size 2048, 152K vocabulary), is frozen; its hidden states at layers 1, 13 and 24 are
+concatenated and projected to 2048, joined with the frozen embedding of the newest token, and passed through one
+trainable decoder layer (16 query / 8 key--value heads, MLP 6144) and an LM head over a 24K-token draft vocabulary.
+Guesses $2, \dots, K$ reuse the draft's own hidden state, as learned with training-time test, which is why $\alpha_i$
+falls with depth. The draft has about 120M trainable parameters ($\approx 7\%$ of the target). We reuse Aurora's \citep{wang2026aurora} Qwen model, loss and data code, but replace its multi-GPU infrastructure (SGLang, Mooncake) with a single-process Hugging Face draft--verify loop with chain and tree drafting, one-pass tree
+verification, a KV cache, and a \code{--check} mode that compares every output token-for-token with target-only
+decoding. Figure~\ref{fig:loop} shows the online loop: each served request leaves a trace in a bounded sample pool
+with back-pressure, the trainer takes 8 traces per step, drops stale ones, updates the draft with Eq.~\ref{eq:total}
+and publishes new weights that the server swaps in between requests, either synchronously or from a separate thread.
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+      font=\small,
+      box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, inner sep=3pt},
+      tbox/.style={box, fill=tgt},
+      dbox/.style={box, fill=drf},
+      vbox/.style={box, fill=white},
+      arr/.style={-{Stealth[length=2.2mm]}, thick},
+      darr/.style={-{Stealth[length=2.2mm]}, thick, dashed},
+      lbl/.style={font=\scriptsize, align=center}
+    ]
+    % ---------------- target ----------------
+    \node[tbox, minimum width=34mm, minimum height=44mm] (target) at (0,0) {};
+    \node[font=\bfseries\small, anchor=north] at (target.north) {Target (frozen)};
+    \node[font=\scriptsize, anchor=north] at ($(target.north)+(0,-4.5mm)$) {Qwen3-1.7B, 28 layers};
+    \foreach \y/\l in {-1.35/{layer 1}, -0.25/{layer 13}, 0.65/{layer 24}} {
+      \node[draw, fill=white, minimum width=26mm, minimum height=5mm, font=\scriptsize] at (0,\y) {\l};
+    }
+    \node[draw, fill=white, minimum width=26mm, minimum height=5mm, font=\scriptsize] (lmh) at (0,-2.0) {LM head (152K)};
+    \node[tbox, left=8mm of target, text width=17mm] (ctx) {context $x_{<t}$\\{\scriptsize committed tokens}};
+    \draw[arr] (ctx) -- (target);
+
+    % ---------------- draft ----------------
+    \node[dbox, right=14mm of target.north east, anchor=north west, yshift=-2mm] (cat3)
+      {concat aux states\\{\scriptsize $3 \times 2048$}};
+    \node[dbox, right=6mm of cat3] (fc) {FC\\{\scriptsize $6144 \!\to\! 2048$}};
+    \node[dbox, below=7mm of cat3] (emb) {token embedding\\{\scriptsize copied, frozen}};
+    \node[dbox, right=6mm of fc, minimum height=20mm, yshift=-7.5mm] (cat2) {concat\\{\scriptsize $[e; h]$}\\{\scriptsize 4096}};
+    \node[dbox, right=6mm of cat2, minimum height=20mm] (dec) {1 decoder layer\\{\scriptsize (trained)}\\{\scriptsize 16/8 heads}\\{\scriptsize MLP 6144}};
+    \node[dbox, right=6mm of dec] (head) {RMSNorm\\+ LM head\\{\scriptsize 24K vocab}};
+    \node[dbox, right=6mm of head] (d2t) {\code{d2t}\\{\scriptsize draft$\to$target id}};
+
+    \draw[arr] ($(target.east)+(0,0.65)$) -- ++(5mm,0) |- (cat3.west);
+    \draw[thick] ($(target.east)+(0,-0.25)$) -- ++(5mm,0);
+    \draw[thick] ($(target.east)+(0,-1.35)$) -- ++(5mm,0);
+    \draw[thick] ($(target.east)+(5mm,-1.35)$) -- ($(target.east)+(5mm,0.65)$);
+    \node[lbl, above] at ($(target.east)+(7mm,0.9)$) {aux\\states};
+    \draw[arr] (cat3) -- (fc);
+    \draw[arr] (fc.east) -- ++(3mm,0) |- ($(cat2.west)+(0,0.4)$);
+    \draw[arr] (emb.east) -- ++(9mm,0) |- ($(cat2.west)+(0,-0.4)$);
+    \draw[arr] (cat2) -- (dec);
+    \draw[arr] (dec) -- (head);
+    \draw[arr] (head) -- (d2t);
+    \draw[darr] (dec.south) -- ++(0,-6mm) -| node[lbl, pos=0.25, below] {own hidden state for guesses $2..K$ (TTT)} (cat2.south);
+
+    \node[draw, dashed, rounded corners, fit=(cat3)(fc)(emb)(cat2)(dec)(head)(d2t), inner sep=4mm, label={[font=\bfseries\small]above:EAGLE-3 draft $q_\theta$ ($\approx$120M trainable)}] (draftbox) {};
+
+    % ---------------- tree + verify ----------------
+    \node[vbox, below=24mm of dec, xshift=6mm, minimum width=40mm, minimum height=24mm] (tree) {};
+    \node[font=\scriptsize\bfseries, anchor=north] at (tree.north) {draft tree ($K/k/b$ = 6/3/8)};
+    \begin{scope}[shift={($(tree.center)+(-1.6,-0.35)$)}, every node/.style={circle, draw, inner sep=1.2pt, font=\tiny}]
+      \node[fill=white] (r) at (0,0) {$x$};
+      \node[fill=acc!30] (n1) at (0.9,0.55) {};
+      \node (n2) at (0.9,0) {};
+      \node (n3) at (0.9,-0.55) {};
+      \node[fill=acc!30] (m1) at (1.8,0.7) {};
+      \node (m2) at (1.8,0.3) {};
+      \node (m3) at (1.8,-0.15) {};
+      \node[fill=rej!30] (o1) at (2.7,0.7) {};
+      \node (o2) at (2.7,0.3) {};
+      \draw (r)--(n1) (r)--(n2) (r)--(n3) (n1)--(m1) (n1)--(m2) (n2)--(m3) (m1)--(o1) (m2)--(o2);
+      \draw[acc, very thick] (r)--(n1)--(m1);
+    \end{scope}
+    \draw[arr] (d2t.south) |- (tree.east);
+
+    \node[tbox, left=12mm of tree, text width=40mm] (verify)
+      {\textbf{one target pass}\\{\scriptsize tree attention mask, KV cache}\\{\scriptsize greedy walk: longest path whose tokens equal the target's argmax}};
+    \draw[arr] (tree.west) -- (verify.east);
+    \node[tbox, left=10mm of verify, text width=30mm] (commit)
+      {commit $L$ accepted\\+ 1 target token\\{\scriptsize lossless by construction}};
+    \draw[arr] (verify.west) -- (commit.east);
+    \draw[arr] (commit.west) -| node[lbl, pos=0.75, left] {next\\round} (ctx.south);
+    \node[lbl, below=1mm of verify] {per path $j$: accepted length $L_j$ (the GRPO reward)};
+  \end{tikzpicture}}
+  \caption{One speculative round. The EAGLE-3 draft (green) reads target hidden states from layers 1/13/24 and
+  proposes a token tree; the frozen target verifies it in one pass and commits the longest correct path (green).
+  Each path's accepted length $L_j$ is the GRPO reward.}
+  \label{fig:arch}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+      font=\small,
+      box/.style={draw, rounded corners=2pt, align=center, minimum height=10mm, inner sep=4pt, text width=58mm},
+      ex/.style={draw=gray!70, dashed, rounded corners=2pt, align=left, inner sep=4pt, text width=74mm,
+                 font=\scriptsize, fill=gray!5},
+      arr/.style={-{Stealth[length=2.2mm]}, thick},
+      link/.style={gray!70, dashed},
+      lbl/.style={font=\scriptsize, align=center},
+      ok/.style={text=acc}, no/.style={text=rej}
+    ]
+    % ---------------- main loop (left) ----------------
+    \node[box, fill=white] (stream) {\textbf{request stream}\\{\scriptsize chat / code / math}};
+    \node[box, fill=tgt, below=12mm of stream] (server)
+      {\textbf{inference server} (draft $\mu = q_{\theta_v}$)\\[1pt]
+       {\scriptsize sample $G$ paths at temperature $T$ + 6/3/8 tree,}\\
+       {\scriptsize verify all in one target pass, read each $L_j$}};
+    \node[box, fill=drf, below=12mm of server] (pool)
+      {\textbf{sample pool} (bounded, back-pressure)\\{\scriptsize one trace per request}};
+    \node[box, fill=trn, below=12mm of pool] (trainer)
+      {\textbf{trainer} $q_\theta$\\[1pt]
+       {\scriptsize group-normalized advantages, then one step on}\\
+       {\scriptsize $-c_{\mathrm{pg}}\mathcal{J}_{\mathrm{GRPO}} + \beta\mathcal{L}_{\mathrm{KL}}$ (8 traces / step)}};
+    \draw[arr] ($(stream.south)+(-8mm,0)$) -- node[lbl, left] {prompt} ($(server.north)+(-8mm,0)$);
+    \draw[arr] ($(server.north)+(8mm,0)$) -- node[lbl, right] {response (= target output)} ($(stream.south)+(8mm,0)$);
+    \draw[arr] (server) -- node[lbl, right] {trace} (pool);
+    \draw[arr] (pool) -- node[lbl, right] {traces} (trainer);
+    \draw[arr] (trainer.west) -- ++(-10mm,0) |- node[lbl, pos=0.25, left] {publish $\theta_{v+1}$\\hot-swap between\\requests} (server.west);
+
+    % ---------------- worked example (right) ----------------
+    \node[ex, right=14mm of stream] (e1)
+      {\textbf{Example request:} ``Write a Python function that reverses a string.''};
+    \node[ex, right=14mm of server] (e2)
+      {\textbf{One round} (draft version $v$). Two of the $G = 8$ sampled paths:\\[1pt]
+       \texttt{\textcolor{acc}{def}\,\textcolor{acc}{\,reverse}\,\textcolor{acc}{\_string}\,\textcolor{rej}{(text}} \;$\rightarrow L = 3$\\
+       \texttt{\textcolor{acc}{def}\,\textcolor{rej}{\,rev}} \hspace{17.5mm}$\rightarrow L = 1$\\[1pt]
+       Committed: the target's own tokens, e.g.\ \texttt{def reverse\_string(s):}};
+    \node[ex, right=14mm of pool] (e3)
+      {\textbf{Trace:} target hidden states for the request, and per round the 8 paths, their
+       $\log\mu$, their $L_j$ and the version $v$ ($\approx$40 rounds for 128 tokens).};
+    \node[ex, right=14mm of trainer] (e4)
+      {\textbf{Update.} For the round above, $L = (3, 1, 0, 3, 2, 1, 0, 2)$ gives\\
+       $\hat{A} = (+1.34, -0.45, -1.34, +1.34,$\\
+       \hspace*{6.5mm}$+0.45, -0.45, -1.34, +0.45)$:\\
+       paths that went further are made more likely, plus the KL anchor.\\
+       The next request is served by version $v + 1$.};
+    \foreach \a/\b in {stream/e1, server/e2, pool/e3, trainer/e4} { \draw[link] (\a.east) -- (\b.west); }
+  \end{tikzpicture}}
+  \caption{The online loop, with one request traced through it (right). Serving never waits for training: each
+  request leaves a trace whose sampled paths and accepted lengths become a GRPO group, and the updated draft is
+  hot-swapped into the server. With $c_{\mathrm{pg}} = 0$ the trainer is Aurora's forward-KL loop.}
+  \label{fig:loop}
+\end{figure}
+
+The significance of this design lies in four points:
+\begin{itemize}
+  \item \textbf{Groups for free.} GRPO needs $G$ rollouts from the same state. In a draft tree the target verifies
+        all paths in one pass, so a round's sampled paths form a natural group whose rewards come from the real
+        verifier at no extra target cost.
+  \item \textbf{Exploration without losing speed.} During training the server verifies the union of the $G$ sampled
+        paths and the deterministic 6/3/8 tree. The committed path is the best in the tree, so the served
+        $\taubar$ is never below that of the deterministic tree on the same weights; exploration costs verify width
+        (about $2\times$ the nodes), not acceptance.
+  \item \textbf{RL that cannot hurt quality.} Because verification is lossless for any draft, the policy can be
+        optimized aggressively; the worst case is lost speed.
+  \item \textbf{Self-distilled pre-training at scale.} Regenerating 27.5K conversations with the target itself
+        aligns the draft's training contexts with what it sees at serving time; this was the single largest gain
+        in the project.
+\end{itemize}
+
+\subsection{Data preparation and curation}
+\label{sec:data}
+
+\paragraph{Request pools and streams.} Aurora's mixed-domain dataset is private, so we built public replacements:
+1,000 conversations each from ShareGPT \citep{vicuna2023}\footnote{\url{https://huggingface.co/datasets/Aeala/ShareGPT_Vicuna_unfiltered} (V4.3 cleaned split).} (filtered for user-first, English threads of at most 1,024
+tokens), CodeAlpaca-20k \citep{codealpaca}\footnote{\url{https://huggingface.co/datasets/sahil2801/CodeAlpaca-20k}.} and GSM8K \citep{cobbe2021gsm8k}\footnote{\url{https://huggingface.co/datasets/openai/gsm8k}, \code{main} configuration.}, shuffled with a fixed seed into a
+\emph{mixed} request stream. The 100 conversations \code{chat-00900}\ldots\code{chat-00999} are held out from every
+training run and form the main evaluation set.
+
+\paragraph{Draft vocabulary.} The draft predicts over the 24K most frequent assistant tokens of the mixed stream,
+built with Aurora's \code{generate\_vocab\_mapping}. A mixed-domain vocabulary covers 99.3\% / 99.5\% / 99.8\% of
+chat / code / math tokens; a chat-only one would cover only 92.9\% of code, and 16K entries would cover 97.1\% of chat.
+
+\paragraph{Self-distilled corpus.} At serving time the draft sees the target's own greedy output, not the ChatGPT
+text of ShareGPT. We therefore kept the user turns of every other filtered ShareGPT conversation and regenerated each
+assistant turn with Qwen3-1.7B (greedy, thinking mode off, at most 512 new tokens, each turn conditioned on the
+target's earlier answers). The resulting target features (layers 1/13/24/28, $\sim$16\,KB per token) total
+$\sim$240\,GB and were stored in shards of 512 conversations.
+
+\begin{table}[t]
+  \centering
+  \caption{Data collected, processed and curated for the Qwen3-1.7B drafts.}
+  \label{tab:data}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{llll}
+    \toprule
+    dataset & source & size & use \\
+    \midrule
+    chat / code / math pools & ShareGPT, CodeAlpaca, GSM8K & 3 $\times$ 1,000 & held-out chat; code and math evaluation \\
+    \emph{mixed} stream & all pools & 3,000 requests & online KL and GRPO training \\
+    pilot self-distilled corpus & Qwen3-1.7B answers & 1,000 conv., 484K tok. & draft Distill-900 \\
+    full self-distilled corpus & Qwen3-1.7B answers & 27,575 conv., 13.26M tok. & draft Distill-27K (GRPO start) \\
+    target feature dump & Qwen3-1.7B layers 1/13/24/28 & $\sim$240\,GB & offline training of Distill-27K \\
+    draft vocabulary & mixed stream & 24K tokens & all 1.7B drafts \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+
+\subsection{Draft training}
+\label{sec:drafttraining}
+
+All drafts are trained with Aurora's EAGLE-3 loss (Eq.~\ref{eq:kl}) with TTT length 3: AdamW, learning rate
+$10^{-4}$ with 1.5\% warm-up and cosine decay, gradient clipping 0.5, batch $2 \times 4$, sequences of at most 1,024
+tokens, fp32 weights with gradient checkpointing, the embedding copied from the target and frozen. Each draft is named after its training data; we trained:
+\begin{itemize}
+  \item \textbf{ShareGPT-900} (Qwen3-1.7B): 900 ShareGPT conversations, 8 epochs.
+  \item \textbf{Distill-900}: the same 900 conversations with answers regenerated by the target, 8 epochs (896 steps, T4).
+        Isolates the effect of self-distillation.
+  \item \textbf{Distill-27K}: 27,475 self-distilled conversations, 4 epochs (13,736 steps, 1.5\,h on one H100). Distill-27K is the
+        starting checkpoint of every GRPO arm.
+\end{itemize}
+Online training (Phases 1 and 2) uses the same loss on the traces of the live stream, with learning rate $10^{-4}$
+from day-0 and $10^{-5}$ when starting from a trained draft.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Experimental setup}
+\label{sec:setup}
+
+\paragraph{Hardware.} Development and unit tests ran on an Apple M5 Pro (24\,GB, MPS). Phase 1 arms ran on
+NVIDIA T4 and A100 GPUs; Distill-27K and all GRPO arms ran on a single NVIDIA H100 80\,GB GPU each. All serving uses fp32 for the target and the served draft, batch size 1, greedy decoding and 128 new tokens.
+
+\paragraph{Evaluation harness.} Each trained draft is served on (i) the 100 held-out chat requests with the 6/3/8 tree
+(the headline), (ii) the same requests with a $K = 3$ chain, and (iii) the first 100 code and 100 math rows of the
+stream with the chain. Every serve runs with \code{--check}, comparing the output token-for-token with target-only
+decoding. We report $\taubar$, $\alpha_i$, throughput, and a 95\% confidence interval from a 2,000-sample bootstrap
+over requests \citep{efron1993bootstrap}. When two drafts are served on the same requests we also report the
+\emph{paired} bootstrap CI of $\Delta\taubar$, which removes shared request difficulty and is much tighter.
+
+\paragraph{Arms.} Distill-27K (static): the offline starting draft, not updated online. \code{kl}: online forward-KL only ($c_{\mathrm{pg}} = 0$,
+$\beta = 1$), i.e.\ Aurora. \code{grpo}: off-policy GRPO (asynchronous) with $\beta = 0.1$ or $0.3$.
+\code{grpo\_sync}: synchronous on-policy reference. All train on the first 1,000 mixed-stream requests with the
+held-out chats removed (125 steps). GRPO-03 then starts from the \code{kl} draft and trains on the next 1,900 unseen
+requests (237 steps) with either KL only (\code{kl2}, the control) or reward + KL at $\beta = 1$ (\code{kl\_grpo}).
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Results}
+\label{sec:results}
+
+\begin{table}[t]
+  \centering
+  \caption{Phase 1 (Qwen3-0.6B target, $K = 3$ chain, Aurora's forward-KL online training). $\taubar$ over the whole
+  stream and per domain.}
+  \label{tab:phase1}
+  \small
+  \begin{tabular}{llrrrrr}
+    \toprule
+    experiment & arm & $\taubar$ & first / last 100 & chat & code & math \\
+    \midrule
+    \multirow{2}{*}{E1 day-0 (mixed, 3,000)} & untrained draft & 0.000 & 0.00 / 0.00 & 0.000 & 0.000 & 0.000 \\
+     & online from day-0 & \textbf{0.345} & 0.015 / 0.530 & 0.209 & 0.342 & 0.500 \\
+    \midrule
+    \multirow{2}{*}{E2 domain shift (1,200)} & static draft & 0.327 & 0.315 / 0.242 & 0.324 & 0.419 & 0.259 \\
+     & online from static & \textbf{0.375} & 0.319 / 0.385 & 0.343 & 0.454 & 0.370 \\
+    \midrule
+    \multirow{2}{*}{E3 ordered (3,000)} & static draft & 0.326 & 0.315 / 0.258 & 0.320 & 0.422 & 0.258 \\
+     & online from static & \textbf{0.441} & 0.319 / 0.580 & 0.349 & 0.493 & 0.488 \\
+    \midrule
+    \multirow{4}{*}{E4 sensitivity (day-0)} & LR $3 \times 10^{-4}$ & \textbf{0.453} & 0.022 / 0.639 & 0.270 & 0.483 & 0.635 \\
+     & LR $3 \times 10^{-5}$ & 0.197 & 0.005 / 0.353 & 0.120 & 0.179 & 0.294 \\
+     & publish every 5 steps & 0.349 & 0.039 / 0.530 & 0.212 & 0.346 & 0.507 \\
+     & publish every 50 steps & 0.306 & 0.000 / 0.519 & 0.190 & 0.300 & 0.438 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Draft Training: data scale and self-distillation}
+Table~\ref{tab:pretrain} shows held-out chat acceptance of the offline drafts. With the same 900 prompts, replacing
+ChatGPT's answers by the target's own (ShareGPT-900 $\to$ Distill-900) raises $\taubar$ by 48\% ($0.319 \to 0.473$, CIs disjoint),
+and the relative gain grows with depth ($\alpha_1 \times 1.3$, $\alpha_2 \times 1.8$, $\alpha_3 \times 2.4$), as
+expected when the draft conditions on its own earlier guesses. Scaling the self-distilled data to 27.5K
+conversations (Distill-27K) doubles $\taubar$ again (0.970) and also lifts out-of-domain code and math, which Distill-27K never trained
+on, to 1.400 and 1.369. For reference, on the 0.6B target ShareGPT drafts improved from 0.315 (900 conversations) to
+0.623 (9K) and 0.671 (15K).
+
+\begin{table}[t]
+  \centering
+  \caption{Offline drafts for Qwen3-1.7B on the 100 held-out chat requests ($K = 3$ chain unless noted). All serves
+  100/100 lossless. Teacher-forced accuracy is not comparable between ShareGPT-900 and Distill-900/Distill-27K (different held-out dumps).}
+  \label{tab:pretrain}
+  \small
+  \begin{tabular}{lllrlr}
+    \toprule
+    draft & training data & epochs & $\taubar$ (95\% CI) & $\alpha_1 / \alpha_2 / \alpha_3$ & 6/3/8 tree \\
+    \midrule
+    ShareGPT-900 & 900 ShareGPT conv. & 8 & 0.319 (0.300--0.338) & 0.244 / 0.059 / 0.015 & 0.532 \\
+    Distill-900 & 900 self-distilled conv. & 8 & 0.473 (0.447--0.499) & 0.328 / 0.109 / 0.036 & 0.778 \\
+    Distill-27K & 27,475 self-distilled conv. & 4 & \textbf{0.970} (0.921--1.022) & 0.543 / 0.281 / 0.146 & \textbf{1.702} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Draft trees and depth}
+Trees multiply acceptance (Table~\ref{tab:trees}): at $K = 3$, top-$k$ 4 / beam 4 lifts $\taubar$ by $\times 1.48$
+to $\times 1.67$ for every draft, and top-$k$ matters more than beam width. Depth only pays off when the draft is
+good enough to survive past depth 3: for ShareGPT-900 and Distill-900 (whose $\alpha_3 \le 0.04$) going to $K = 5$ or 6 adds at most
+0.03, whereas for Distill-27K the 6/3/8 tree reaches 1.702 ($+0.27$ over $K = 3$ top-$k$ 4), with
+$\alpha_4 / \alpha_5 / \alpha_6 = 0.156 / 0.079 / 0.034$. The 6/3/8 tree is therefore the baseline setting for
+Phase 2.
+
+\begin{table}[t]
+  \centering
+  \caption{Held-out chat $\taubar$ by drafting configuration ($K/\text{top-}k/\text{beam}$; chain = top-$k$ 1).
+  All serves are lossless. 95\% CIs for Distill-27K: chain 0.921--1.022, 6/3/8 1.610--1.797.}
+  \label{tab:trees}
+  \small
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    draft & chain $K{=}3$ & 3/2/2 & 3/2/4 & 3/4/4 & chain $K{=}5$ & 5/4/4 & 6/3/8 \\
+    \midrule
+    ShareGPT-900 & 0.319 & 0.430 & 0.445 & 0.533 & 0.320 & 0.539 & 0.532 \\
+    Distill-900 & 0.473 & 0.618 & 0.649 & 0.744 & 0.484 & 0.773 & 0.778 \\
+    Distill-27K & 0.970 & 1.216 & 1.280 & 1.431 & 1.055 & 1.606 & \textbf{1.702} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{GRPO from Distill-27K: tuning and main arms}
+Table~\ref{tab:grpo} collects every Phase 2 arm trained from Distill-27K on 1,000 mixed-stream requests. Three findings
+stand out. (i) \textbf{Online training helps in-domain.} Every arm lifts code and math, which make up two thirds of
+the stream, by $+0.06$ to $+0.19$ over Distill-27K. (ii) \textbf{On held-out chat the separate CIs all contain Distill-27K's 1.702.}
+The arms differ by at most 0.09 there, inside one CI width. (iii) \textbf{Stronger KL is better.} Among GRPO arms,
+held-out $\taubar$ rises with $\beta$ ($0.03 \to 1.699$, $0.1 \to 1.712$, $0.3 \to 1.785$), and the KL-only arm
+(Aurora, $\beta = 1$) is best overall (1.791, and $+0.19 / +0.18$ on code / math). The GRPO reward does raise the
+policy's own sampled-path acceptance (1.16 vs 1.11 for \code{kl}) but does not beat \code{kl} on the served tree.
+The asynchronous and synchronous runs are identical: with one GPU the trainer keeps up with serving, so
+staleness is $\Delta = 0$ on every step and the importance weight is exactly 1.
+
+\begin{table}[t]
+  \centering
+  \caption{Phase 2 arms from Distill-27K on the mixed stream (1,000 requests, 125 steps, one H100 each). Held-out chat on the
+  6/3/8 tree (95\% bootstrap CI) and on the $K = 3$ chain; code and math on the chain. All 3,600 serves are
+  lossless.}
+  \label{tab:grpo}
+  \small
+  \begin{tabular}{llllrrr}
+    \toprule
+    arm & loss & LR & $\beta$ & held-out tree $\taubar$ (95\% CI) & chain & code / math \\
+    \midrule
+    Distill-27K (static) & -- & -- & -- & 1.702 (1.610--1.797) & 0.970 & 1.400 / 1.369 \\
+    \code{kl} (Aurora) & KL & $10^{-5}$ & 1.0 & \textbf{1.791} (1.640--1.842) & 0.986 & \textbf{1.591} / \textbf{1.552} \\
+    \code{grpo} & GRPO + KL & $3 \times 10^{-6}$ & 0.1 & 1.758 (1.609--1.810) & 0.984 & 1.462 / 1.443 \\
+    \code{grpo} & GRPO + KL & $10^{-5}$ & 0.1 & 1.762 (1.616--1.813) & 0.980 & 1.513 / 1.484 \\
+    \code{grpo} & GRPO + KL & $3 \times 10^{-5}$ & 0.1 & 1.731 (1.583--1.782) & 0.947 & 1.559 / 1.538 \\
+    \code{grpo} & GRPO + KL & $10^{-5}$ & 0.03 & 1.749 (1.601--1.797) & 0.963 & 1.471 / 1.451 \\
+    \code{grpo} & GRPO + KL & $10^{-5}$ & 0.3 & 1.785 (1.633--1.839) & 0.988 & 1.543 / 1.523 \\
+    \code{grpo\_sync} & GRPO + KL & $10^{-5}$ & 0.1 & 1.762 (1.616--1.813) & 0.980 & 1.513 / 1.484 \\
+    \code{grpo\_sync} & GRPO + KL & $10^{-5}$ & 0.3 & 1.769 (1.627--1.833) & 0.986 & 1.546 / 1.525 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{GRPO reward on top of full-strength KL}
+Because every GRPO arm in Table~\ref{tab:grpo} had a weaker KL term than \code{kl}, that comparison cannot isolate
+what the reward adds. GRPO-03 starts two arms from the \code{kl} draft, trains both on the 1,900 mixed-stream
+requests neither has seen, keeps $\beta = 1$, and differs only in the reward term. A 200-request pilot chose the
+behaviour temperature $T = 0.7$ (sampled-path acceptance 1.30 vs 1.08 at $T = 1.0$, with 55\% informative groups).
+Table~\ref{tab:grpo3} gives the results.
+
+\begin{table}[t]
+  \centering
+  \caption{GRPO-03: from the \code{kl} draft, 1,900 new requests, 237 steps, $\beta = 1$. All 800 serves of the two
+  new arms are lossless.}
+  \label{tab:grpo3}
+  \small
+  \begin{tabular}{llrrrr}
+    \toprule
+    run & loss & held-out tree $\taubar$ (95\% CI) & chain & code & math \\
+    \midrule
+    Distill-27K & -- & 1.702 (1.610--1.797) & 0.970 & 1.400 & 1.369 \\
+    \code{kl} (GRPO-02) & KL & 1.785 (1.684–1.886) & 0.986 & 1.591 & 1.552 \\
+    \code{kl2} (control) & KL & 1.791 (1.690–1.890) & 1.000 & 1.593 & 1.598 \\
+    \code{kl\_grpo} & reward + KL, $T = 0.7$ & \textbf{1.910} (1.809–2.012) & 0.993 & \textbf{1.608} & 1.593 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+With the KL term at full strength, the reward adds a small gain that is statistically measurable once paired:
+$+0.016$ on the held-out tree (CI $+0.002$ to $+0.030$), about 1\% of $\taubar$, confirmed on code ($+0.015$); the
+chain and math do not move. More KL training alone on new data adds nothing on the held-out tree
+($-0.004$), although it helps math. Against the static starting draft, the final \code{kl\_grpo} draft is clearly
+better on every evaluation, by $+0.10$ on the held-out tree and $+0.21$ / $+0.22$ on code / math.
+Figure~\ref{fig:alpha} shows that the improvement is spread over all six depths.
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        ybar, bar width=7pt, width=0.62\linewidth, height=5.2cm,
+        symbolic x coords={1,2,3,4,5,6}, xtick=data,
+        xlabel={draft position $i$}, ylabel={acceptance $\alpha_i$},
+        ymin=0, ymax=0.9, ymajorgrids, grid style={gray!25},
+        legend style={at={(0.97,0.95)}, anchor=north east, font=\small, draw=none},
+        enlarge x limits=0.12,
+        nodes near coords, nodes near coords style={font=\tiny, rotate=90, anchor=west},
+        every node near coord/.append style={/pgf/number format/fixed, /pgf/number format/precision=3}
+      ]
+      \addplot[fill=gray!40, draw=gray!70] coordinates {(1,0.685) (2,0.460) (3,0.288) (4,0.156) (5,0.079) (6,0.034)};
+      \addplot[fill=acc!55, draw=acc] coordinates {(1,0.690) (2,0.471) (3,0.304) (4,0.164) (5,0.087) (6,0.037)};
+      \legend{{Distill-27K, static ($\taubar$ 1.702)}, {\code{kl\_grpo} ($\taubar$ 1.9)}}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Per-position acceptance on the held-out chat requests with the 6/3/8 tree. The online-trained
+  \code{kl\_grpo} draft improves every depth; $\taubar = \sum_i \alpha_i$.}
+  \label{fig:alpha}
+\end{figure}
+
+\subsection{Losslessness and throughput}
+Every evaluation serve in the project matched target-only decoding token for token: 400/400 per GRPO arm (4,800 in
+Phase 2 alone), all Phase 1 and pre-training serves, and the live GRPO training streams. On an H100 in fp32 the
+\code{kl\_grpo} draft serves 103 tok/s on the $K = 3$ chain and 43 tok/s on the 6/3/8 tree. Our draft is
+cache-free (it re-reads the context at every depth), so on this implementation a 44-node tree costs more draft
+time than it saves; a laptop demo on the M5 Pro with Distill-27K shows a $1.21\times$ wall-clock speed-up over target-only
+decoding on a $K = 3$ chain (2.05 tokens per target pass) and 2.8 tokens per target pass on the tree. As in Aurora,
+we therefore treat $\taubar$ (tokens per target pass) as the primary, hardware-independent metric; a production
+engine with a cached drafter and batched verification would turn the higher acceptance into wall-clock speed-up.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Limitations and future scope}
+\label{sec:limitations}
+
+\paragraph{Limitations.}
+\begin{itemize}
+  \item \textbf{Scale.} Targets are 0.6B and 1.7B rather than Aurora's 8B; runs use 1,000--3,000 requests rather
+        than $\sim$20K, and one GPU rather than separate serving and training GPUs.
+  \item \textbf{Statistical power.} One training seed per arm and 100 held-out requests; CIs cover request
+        variance, not seed variance.
+  \item \textbf{Greedy only.} All results use greedy verification; sampled verification is implemented for chains
+        only.
+  \item \textbf{Evaluation overlap.} The code and math evaluation rows are the first 100 of each domain in the
+        stream, which the \code{kl} draft (GRPO-02) trained on. This affects all arms that start from \code{kl}
+        equally, so paired GRPO-03 differences remain valid, but absolute code/math numbers are optimistic.
+  
+  \item \textbf{Wall-clock speed.} The Hugging Face loop is not a production engine, so we report tokens per target
+        pass rather than end-to-end speed-up on GPUs.
+\end{itemize}
+
+\paragraph{Future scope.}
+\begin{itemize}
+  \item \textbf{Per-depth credit assignment.} With greedy verification, all paths still alive at depth $i$ share
+        exactly the same prefix (the target's own tokens), so they share the same draft state. Normalizing a
+        reward-to-go $L_j - i$ among those paths gives each token a state-matched baseline and removes the noise of
+        a single sequence-level advantage.
+  \item \textbf{Tree-aligned rewards.} Sample behaviour paths from the top-3 candidates the evaluation tree uses, so
+        that the reward measures the served quantity.
+  \item \textbf{Longer, multi-seed runs.} Two or more passes over the stream, three seeds per reward arm (the
+        KL-only control is deterministic and needs one), and a pooled bootstrap over seeds and requests.
+  \item \textbf{Real asynchrony and scale.} Separate serving and training GPUs, Qwen3-8B, SGLang serving, and the
+        domain-shift stream, to test the off-policy correction and adaptation speed as in Aurora.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Conclusion}
+We   built a strong self-distilled EAGLE-3 draft for
+Qwen3-1.7B that more than triples held-out acceptance over a ShareGPT-trained draft, and introduced an off-policy
+GRPO objective that uses sampled draft-tree paths as groups and the verifier's accepted lengths as rewards. Every
+evaluation remained lossless. Online training clearly improves the draft over its static start, and on top of a
+full-strength distillation anchor the acceptance reward yields a small but measurable further gain. Our analysis
+points to credit assignment and the mismatch between sampled-path rewards and tree evaluation as the main levers
+for making the reward matter more.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section*{Team, contributions and tools}
+
+\begin{table}[h]
+  \centering
+  \caption{Individual contributions}
+  \label{tab:contrib}
+  \small
+  \begin{tabular}{p{0.17\linewidth}p{0.76\linewidth}}
+    \toprule
+    Member & Contribution \\
+    \midrule
+    Gaurav Prakash & Built the base system: data streams, draft vocabulary, target and EAGLE-3 draft, offline
+      trainer and the speculative-decoding server. Led draft pre-training (self-distilled corpus, Distill-900 and
+      Distill-27K), implemented GRPO (rollouts, reward, loss, trainer) and built the live demo. \\
+    Sanjana Kommareddy & Built the online training loop (sample pool, online trainer, weight publish and hot-swap,
+      synchronous/asynchronous modes, day-0 and with-draft starts) and the evaluation tooling (metrics, latency
+      benchmark, plots, losslessness tests); ran the main GRPO arms. \\
+    Simran Kharbanda & Implemented tree drafting and one-pass tree verification; trained the 0.6B data-scale drafts; ran the Phase 1 experiments, the
+      tree and depth study and the GRPO tuning and GRPO-03 runs; added bootstrap and paired confidence intervals. \\
+    All & End-to-end integration testing, result review and this report. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Implementation tools.} Python 3.12; PyTorch $\ge$ 2.6 \citep{paszke2019pytorch} (MPS and CUDA);
+Hugging Face Transformers 4.57 \citep{wolf2020transformers}, Datasets and Hub; Aurora's EAGLE-3 model, loss and data
+code \citep{wang2026aurora} (vendored); Qwen3-0.6B and Qwen3-1.7B \citep{qwen3}; NumPy, Matplotlib, pytest (116
+tests), \code{uv}; Gradio (live demo); NVIDIA H100, A100 and T4 GPUs; Apple M5 Pro (MPS); GitHub (issues, project boards, pull requests, releases).
+
+\phantomsection\label{sec:artifacts}
+\paragraph{Source code and artifacts.}
+All softcopy artifacts are submitted as URLs to public repositories.
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item \textbf{Source code:} \url{https://github.com/Gauravp2104/rl-spec-decoding}. The repository contains all
+        code (\code{src/}), the data pipeline that rebuilds the streams and vocabulary from the public datasets with
+        fixed seeds (\code{src/data/}), GPU job scripts that reproduce every table, per-run configurations,
+        summaries and training logs (\code{docs/}), and the test suite.
+  \item \textbf{Checkpoints and data (GitHub releases):} \url{https://github.com/Gauravp2104/rl-spec-decoding/releases},
+        each with SHA-256 checksums: \code{pt01-a1-v1} (Distill-900), \code{pt02-b1-v1} (Distill-27K and the 27.5K
+        self-distilled corpus), \code{grpo02-kl-v1} (\code{kl}), \code{grpo03-kl2-v1} (\code{kl2}) and
+        \code{grpo03-kl-grpo-v1} (\code{kl\_grpo}).
+  \item \textbf{Datasets (Hugging Face):} ShareGPT \url{https://huggingface.co/datasets/Aeala/ShareGPT_Vicuna_unfiltered};
+        CodeAlpaca-20k \url{https://huggingface.co/datasets/sahil2801/CodeAlpaca-20k};
+        GSM8K \url{https://huggingface.co/datasets/openai/gsm8k}.
+  \item \textbf{Models:} Qwen3-1.7B \url{https://huggingface.co/Qwen/Qwen3-1.7B} and Qwen3-0.6B
+        \url{https://huggingface.co/Qwen/Qwen3-0.6B}.
+\end{itemize}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
