@@ -19,3 +19,9 @@ reports/**/*.fls
 reports/**/*.log
 reports/**/*.out
 reports/**/*.synctex.gz
+
+# Final report (local only, not committed)
+/report.tex
+/report.*
+/references.bib
+/arxiv.sty
