@@ -1,0 +1,24 @@
+== serve_heldout_k6_topk3_beam8
+   kl_grpo_mixed − kl2_mixed      Δτ̄ +0.016  95% CI +0.002 to +0.030  (1.753 vs 1.737, 100 paired)
+   kl_grpo_mixed − kl_mixed       Δτ̄ +0.011  95% CI -0.008 to +0.033  (1.753 vs 1.741, 100 paired)
+   kl_grpo_mixed − b1             Δτ̄ +0.051  95% CI +0.029 to +0.074  (1.753 vs 1.702, 100 paired)
+       kl2_mixed − kl_mixed       Δτ̄ -0.004  95% CI -0.025 to +0.018  (1.737 vs 1.741, 100 paired)
+       kl2_mixed − b1             Δτ̄ +0.035  95% CI +0.015 to +0.056  (1.737 vs 1.702, 100 paired)
+== serve_heldout
+   kl_grpo_mixed − kl2_mixed      Δτ̄ -0.006  95% CI -0.014 to +0.002  (0.993 vs 1.000, 100 paired)
+   kl_grpo_mixed − kl_mixed       Δτ̄ +0.008  95% CI -0.004 to +0.020  (0.993 vs 0.986, 100 paired)
+   kl_grpo_mixed − b1             Δτ̄ +0.023  95% CI +0.010 to +0.036  (0.993 vs 0.970, 100 paired)
+       kl2_mixed − kl_mixed       Δτ̄ +0.014  95% CI +0.001 to +0.027  (1.000 vs 0.986, 100 paired)
+       kl2_mixed − b1             Δτ̄ +0.029  95% CI +0.014 to +0.044  (1.000 vs 0.970, 100 paired)
+== serve_code
+   kl_grpo_mixed − kl2_mixed      Δτ̄ +0.015  95% CI +0.003 to +0.026  (1.608 vs 1.593, 100 paired)
+   kl_grpo_mixed − kl_mixed       Δτ̄ +0.017  95% CI +0.000 to +0.035  (1.608 vs 1.591, 100 paired)
+   kl_grpo_mixed − b1             Δτ̄ +0.208  95% CI +0.185 to +0.233  (1.608 vs 1.400, 100 paired)
+       kl2_mixed − kl_mixed       Δτ̄ +0.002  95% CI -0.015 to +0.020  (1.593 vs 1.591, 100 paired)
+       kl2_mixed − b1             Δτ̄ +0.194  95% CI +0.170 to +0.219  (1.593 vs 1.400, 100 paired)
+== serve_math
+   kl_grpo_mixed − kl2_mixed      Δτ̄ -0.005  95% CI -0.019 to +0.008  (1.593 vs 1.598, 100 paired)
+   kl_grpo_mixed − kl_mixed       Δτ̄ +0.042  95% CI +0.022 to +0.061  (1.593 vs 1.552, 100 paired)
+   kl_grpo_mixed − b1             Δτ̄ +0.224  95% CI +0.199 to +0.250  (1.593 vs 1.369, 100 paired)
+       kl2_mixed − kl_mixed       Δτ̄ +0.047  95% CI +0.029 to +0.065  (1.598 vs 1.552, 100 paired)
+       kl2_mixed − b1             Δτ̄ +0.229  95% CI +0.205 to +0.253  (1.598 vs 1.369, 100 paired)
